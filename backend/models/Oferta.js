@@ -260,6 +260,73 @@ const Oferta = {
 
         const [result] = await db.query('DELETE FROM ofertas_curso WHERE id = ?', [id]);
         return { eliminada: result.affectedRows > 0 };
+    },
+
+    // Confirmación formal del paralelo evaluando el umbral mínimo (RN de 15 alumnos)
+    confirmarParalelo: async (id, { forzar = false, justificacion = null } = {}) => {
+        const oferta = await Oferta.findById(id);
+        if (!oferta) {
+            throw new Error('La oferta de curso seleccionada no existe.');
+        }
+
+        if (oferta.estado === 'confirmada') {
+            return {
+                confirmada: true,
+                mensaje: 'El paralelo ya se encuentra en estado confirmada.',
+                oferta
+            };
+        }
+
+        if (oferta.estado === 'cancelada') {
+            throw new Error('No es posible confirmar un paralelo en estado cancelada.');
+        }
+
+        const totalInscritos = oferta.total_ocupados;
+        const cupoMinimo = oferta.cupo_minimo;
+
+        // Evaluación de la Regla de Negocio: Umbral mínimo de autofinanciamiento (15 alumnos)
+        if (totalInscritos < cupoMinimo && !forzar) {
+            throw new Error(`Umbral no alcanzado: El paralelo cuenta con ${totalInscritos}/${cupoMinimo} estudiantes inscritos. Se requiere prórroga o confirmación excepcional por parte del Coordinador.`);
+        }
+
+        await db.query(
+            "UPDATE ofertas_curso SET estado = 'confirmada' WHERE id = ?",
+            [id]
+        );
+
+        const ofertaActualizada = await Oferta.findById(id);
+
+        return {
+            success: true,
+            confirmada: true,
+            total_inscritos: totalInscritos,
+            cupo_minimo: cupoMinimo,
+            forzada: Boolean(forzar && totalInscritos < cupoMinimo),
+            justificacion: forzar ? justificacion : null,
+            mensaje: totalInscritos >= cupoMinimo
+                ? `¡Umbral superado! Paralelo confirmado con éxito (${totalInscritos}/${cupoMinimo} estudiantes inscritos). Listo para apertura.`
+                : `Paralelo confirmado por excepción administrativa (${totalInscritos}/${cupoMinimo} estudiantes inscritos).`,
+            oferta: ofertaActualizada
+        };
+    },
+
+    // Prorrogar fecha límite de inscripciones
+    prorrogar: async (id, nueva_fecha_limite) => {
+        if (!nueva_fecha_limite) {
+            throw new Error('Debe proporcionar la nueva fecha límite de inscripción.');
+        }
+
+        const fechaObj = new Date(nueva_fecha_limite);
+        if (isNaN(fechaObj.getTime())) {
+            throw new Error('Formato de fecha inválido.');
+        }
+
+        await db.query(
+            "UPDATE ofertas_curso SET fecha_limite = ?, estado = 'abierta' WHERE id = ?",
+            [nueva_fecha_limite, id]
+        );
+
+        return await Oferta.findById(id);
     }
 };
 

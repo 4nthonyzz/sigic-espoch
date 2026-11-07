@@ -54,6 +54,41 @@ const Pago = {
         );
 
         return await Pago.findById(id);
+    },
+
+    // Listar todos los pagos en estado pendiente para auditoría del administrador
+    findPendientes: async () => {
+        const sql = `
+            SELECT 
+                pg.id,
+                pg.prematricula_id,
+                pg.tipo,
+                pg.monto,
+                pg.comprobante,
+                pg.estado,
+                pg.observacion,
+                pg.created_at,
+                u.nombres AS estudiante_nombre,
+                u.correo AS estudiante_correo,
+                u.cedula AS estudiante_cedula,
+                c.nombre AS curso_nombre,
+                oc.paralelo,
+                p.costo_total,
+                p.estado AS prematricula_estado
+            FROM pagos pg
+            INNER JOIN prematriculas p ON pg.prematricula_id = p.id
+            INNER JOIN usuarios u ON p.usuario_id = u.id
+            INNER JOIN ofertas_curso oc ON p.oferta_id = oc.id
+            INNER JOIN cursos c ON oc.curso_id = c.id
+            WHERE pg.estado = 'pendiente'
+            ORDER BY pg.created_at ASC
+        `;
+        const [rows] = await db.query(sql);
+        return rows.map(r => ({
+            ...r,
+            monto: parseFloat(r.monto),
+            costo_total: parseFloat(r.costo_total)
+        }));
     }
 };
 

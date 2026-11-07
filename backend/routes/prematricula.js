@@ -11,5 +11,6 @@ router.post('/reservar', prematriculaController.reservar);
 router.get('/mis-reservas', prematriculaController.getMisReservas);
 router.get('/:id', prematriculaController.getDetalleReserva);
 router.put('/:id/anular', prematriculaController.anularReserva);
+router.post('/:id/pagar-saldo', prematriculaController.pagarSaldo);
 
 module.exports = router;

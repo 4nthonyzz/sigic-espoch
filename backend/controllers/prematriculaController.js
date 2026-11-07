@@ -77,6 +77,28 @@ const prematriculaController = {
         } catch (error) {
             res.status(400).json({ success: false, error: error.message });
         }
+    },
+
+    // Registrar pago de saldo restante (estudiante autenticado)
+    pagarSaldo: async (req, res) => {
+        try {
+            const id = parseInt(req.params.id, 10);
+            const usuario_id = req.usuario.id;
+            const { monto, comprobante } = req.body;
+
+            if (monto === undefined) {
+                return res.status(400).json({ success: false, error: 'Debe especificar el monto del saldo a abonar.' });
+            }
+
+            const resultado = await Prematricula.registrarSaldo(id, usuario_id, {
+                monto: parseFloat(monto),
+                comprobante: comprobante ? comprobante.trim() : null
+            });
+
+            res.status(201).json(resultado);
+        } catch (error) {
+            res.status(400).json({ success: false, error: error.message });
+        }
     }
 };
 

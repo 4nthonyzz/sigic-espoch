@@ -230,6 +230,117 @@ const Prematricula = {
 
         await db.query("UPDATE prematriculas SET estado = 'anulada' WHERE id = ?", [id]);
         return { success: true, message: 'Reserva anulada exitosamente. El cupo ha sido liberado.' };
+    },
+
+    // Listar todas las pre-matrículas para panel de administración con filtros
+    findAllForAdmin: async (filtros = {}) => {
+        let sql = `
+            SELECT 
+                p.id,
+                p.usuario_id,
+                u.nombres AS estudiante_nombre,
+                u.correo AS estudiante_correo,
+                u.cedula AS estudiante_cedula,
+                p.oferta_id,
+                c.nombre AS curso_nombre,
+                c.periodo AS curso_periodo,
+                c.instructor AS curso_instructor,
+                oc.paralelo,
+                oc.cupo_minimo,
+                oc.cupo_maximo,
+                oc.estado AS oferta_estado,
+                p.tarifa_aplicada,
+                p.costo_total,
+                p.estado,
+                p.created_at,
+                COALESCE(SUM(CASE WHEN pag.estado = 'verificado' THEN pag.monto ELSE 0 END), 0) AS total_pagado_verificado,
+                (p.costo_total - COALESCE(SUM(CASE WHEN pag.estado = 'verificado' THEN pag.monto ELSE 0 END), 0)) AS saldo_pendiente,
+                COUNT(pag.id) AS total_pagos_registrados
+            FROM prematriculas p
+            INNER JOIN usuarios u ON p.usuario_id = u.id
+            INNER JOIN ofertas_curso oc ON p.oferta_id = oc.id
+            INNER JOIN cursos c ON oc.curso_id = c.id
+            LEFT JOIN pagos pag ON pag.prematricula_id = p.id
+        `;
+
+        const conditions = [];
+        const params = [];
+
+        if (filtros.oferta_id) {
+            conditions.push('p.oferta_id = ?');
+            params.push(filtros.oferta_id);
+        }
+
+        if (filtros.estado) {
+            conditions.push('p.estado = ?');
+            params.push(filtros.estado);
+        }
+
+        if (conditions.length > 0) {
+            sql += ' WHERE ' + conditions.join(' AND ');
+        }
+
+        sql += ' GROUP BY p.id ORDER BY p.created_at DESC';
+
+        const [rows] = await db.query(sql, params);
+        return rows.map(r => ({
+            ...r,
+            costo_total: parseFloat(r.costo_total),
+            total_pagado_verificado: parseFloat(r.total_pagado_verificado),
+            saldo_pendiente: Math.max(0, parseFloat(r.saldo_pendiente))
+        }));
+    },
+
+    // Actualizar estado de pre-matrícula ('reservada', 'matriculada', 'anulada')
+    actualizarEstado: async (id, nuevoEstado, connection = null) => {
+        const client = connection || db;
+        const validEstados = ['reservada', 'matriculada', 'anulada'];
+        if (!validEstados.includes(nuevoEstado)) {
+            throw new Error(`Estado no válido: ${nuevoEstado}`);
+        }
+
+        await client.query('UPDATE prematriculas SET estado = ? WHERE id = ?', [nuevoEstado, id]);
+        return await Prematricula.findById(id);
+    },
+
+    // Registrar pago de saldo restante
+    registrarSaldo: async (prematricula_id, usuario_id, { monto, comprobante }) => {
+        const prematricula = await Prematricula.findById(prematricula_id);
+        if (!prematricula) {
+            throw new Error('La pre-matrícula no existe.');
+        }
+
+        if (usuario_id && prematricula.usuario_id !== usuario_id) {
+            throw new Error('No tienes autorización para abonar a esta pre-matrícula.');
+        }
+
+        if (prematricula.estado === 'anulada') {
+            throw new Error('No se pueden registrar pagos a una reserva anulada.');
+        }
+
+        const montoSaldo = parseFloat(monto);
+        if (isNaN(montoSaldo) || montoSaldo <= 0) {
+            throw new Error('El monto a abonar debe ser un valor numérico mayor a cero.');
+        }
+
+        if (montoSaldo > prematricula.saldo_pendiente + 0.01) {
+            throw new Error(`El abono ($${montoSaldo.toFixed(2)}) supera el saldo pendiente ($${prematricula.saldo_pendiente.toFixed(2)}).`);
+        }
+
+        const nuevoPago = await Pago.create({
+            prematricula_id,
+            tipo: 'saldo',
+            monto: montoSaldo,
+            comprobante: comprobante || null,
+            estado: 'pendiente',
+            observacion: 'Pago de saldo restante registrado'
+        });
+
+        return {
+            success: true,
+            message: 'Pago de saldo registrado con éxito. Pendiente de verificación administrativa.',
+            pago: nuevoPago
+        };
     }
 };
 
