@@ -19,6 +19,7 @@ const authRoutes = require('./routes/auth');
 const adminRoutes = require('./routes/admin');
 const ofertasRoutes = require('./routes/ofertas');
 const prematriculaRoutes = require('./routes/prematricula');
+const certificadosRoutes = require('./routes/certificados');
 
 // Rutas de la API (según SRS Sección 2.1)
 app.use('/api/bienes', bienesRoutes);
@@ -27,6 +28,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/ofertas', ofertasRoutes);
 app.use('/api/prematricula', prematriculaRoutes);
+app.use('/api/certificados', certificadosRoutes);
 
 // Ruta de health check
 app.get('/api/health', (req, res) => {

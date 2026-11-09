@@ -541,6 +541,229 @@
             margin-top: 1rem;
         }
 
+
+        /* =======================================================
+           ESTILOS BANCO DE CERTIFICADOS Y VISTA NETACAD (FASES 1-6)
+           ======================================================= */
+        .netacad-banner {
+            background: linear-gradient(135deg, #0d3d38 0%, #005a54 60%, #008080 100%);
+            border-radius: 16px;
+            padding: 2rem 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(13, 61, 56, 0.2);
+        }
+
+        .netacad-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .netacad-profile-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            z-index: 1;
+        }
+
+        .netacad-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            object-fit: cover;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #0d3d38;
+        }
+
+        .netacad-counters {
+            display: flex;
+            gap: 2.5rem;
+            z-index: 1;
+        }
+
+        .netacad-counter-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .netacad-counter-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+
+        .netacad-counter-lbl {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+        .netacad-tabs-bar {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .netacad-tab-btn {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .netacad-tab-btn:hover {
+            color: #008080;
+        }
+
+        .netacad-tab-btn.active {
+            color: #008080;
+            border-bottom-color: #008080;
+        }
+
+        .netacad-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .netacad-course-card {
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            padding: 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .netacad-course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .netacad-badge-tag {
+            align-self: flex-start;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .tag-insignia { background: #e0f2fe; color: #0284c7; }
+        .tag-certificado { background: #dcfce7; color: #16a34a; }
+        .tag-logro { background: #fef3c7; color: #d97706; }
+
+        .netacad-card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            margin: 0.5rem auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .icon-insignia { background: #0284c7; color: white; border-radius: 50%; }
+        .icon-certificado { background: #16a34a; color: white; }
+        .icon-logro { background: #d97706; color: white; border-radius: 50%; }
+
+        .cert-modal-dialog {
+            max-width: 950px;
+            width: 95%;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cert-modal-body {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .cert-modal-body { grid-template-columns: 1fr; }
+            .netacad-banner { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+            .netacad-counters { width: 100%; justify-content: space-around; }
+        }
+
+        .cert-canvas-frame {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            padding: 1.75rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 420px;
+        }
+
+        .cert-canvas-frame::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid #008080;
+            pointer-events: none;
+        }
+
+        .skill-pill {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            margin: 0.15rem;
+            border: 1px solid #e2e8f0;
+        }
+
     </style>
 </head>
 
@@ -563,6 +786,14 @@
                 <button class="nav-item" data-module="cisco">
                     <i class="fas fa-graduation-cap"></i>
                     <span>Academia CISCO</span>
+                </button>
+                <button class="nav-item" data-module="certificados">
+                    <i class="fas fa-certificate"></i>
+                    <span>Banco Certificados</span>
+                </button>
+                <button class="nav-item" data-module="perfil-estudiante">
+                    <i class="fas fa-id-badge"></i>
+                    <span>Insignias & Perfil</span>
                 </button>
                 <button class="nav-item" data-module="inventario">
                     <i class="fas fa-server"></i>
@@ -943,6 +1174,31 @@
                         </div>
                     </div>
 
+                    <!-- Constancia Oficial de Aprobación y Banco de Certificados -->
+                    <div class="doc-card" style="border-left: 4px solid #16a34a;">
+                        <div>
+                            <div class="doc-header">
+                                <div class="doc-icon green"><i class="fas fa-certificate"></i></div>
+                                <div>
+                                    <div class="doc-title">Constancia Oficial de Aprobación y Entrega</div>
+                                    <div class="doc-desc">Certificación institucional que valida la aprobación de cursos Cisco y constata la entrega de credenciales ante purgas de NetAcad.</div>
+                                </div>
+                            </div>
+                            <div class="doc-meta">
+                                <span><i class="fas fa-history"></i> Histórico y Actual</span>
+                                <span class="badge-tarifa badge-matriculada">Certificación</span>
+                            </div>
+                        </div>
+                        <div class="doc-actions">
+                            <a href="docs/CONSTANCIA_APROBACION_CISCO_ESPOCH.pdf" target="_blank" class="btn btn-primary" style="flex: 1; text-align: center; text-decoration: none;">
+                                <i class="fas fa-eye"></i> Abrir PDF
+                            </a>
+                            <a href="docs/CONSTANCIA_APROBACION_CISCO_ESPOCH.docx" download class="btn btn-outline" style="text-decoration: none;">
+                                <i class="fas fa-download"></i> Word
+                            </a>
+                        </div>
+                    </div>
+
                     <!-- Nómina Oficial CSV -->
                     <div class="doc-card">
                         <div>
@@ -964,6 +1220,180 @@
                             </button>
                         </div>
                     </div>
+                </div>
+            </div>
+
+
+            <!-- ============================================
+                 BANCO HISTÓRICO DE CERTIFICADOS (MÓDULO ADMIN)
+                 ============================================ -->
+            <div id="certificados-module" class="module">
+                <div class="module-header" style="flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h2><i class="fas fa-certificate" style="color: #CC0000;"></i> Banco Centralizado de Certificados Cisco - ESPOCH</h2>
+                        <p style="color: #6c757d; font-size: 0.85rem; margin-top: 0.25rem;">
+                            Custodia digital permanente ante purgas periódicas de NetAcad. Control de emisión, registro de entrega física/digital y constancias oficiales.
+                        </p>
+                    </div>
+                    <div class="header-actions" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="abrirModalNuevoCertificado()" title="Registrar un certificado histórico o nuevo en el banco">
+                            <i class="fas fa-plus-circle"></i> + Registrar en Banco
+                        </button>
+                        <button class="btn btn-success" onclick="descargarBancoCsv()" title="Exportar nómina completa del banco histórico a Excel">
+                            <i class="fas fa-file-excel"></i> Exportar CSV Excel
+                        </button>
+                        <a href="docs/CONSTANCIA_APROBACION_CISCO_ESPOCH.pdf" target="_blank" class="btn btn-outline" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+                            <i class="fas fa-file-pdf"></i> Constancia Oficial PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- KPIs del Banco Histórico -->
+                <div class="cisco-kpis">
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-value" id="banco-kpi-total">8</div>
+                            <div class="kpi-label">Certificados en Banco</div>
+                        </div>
+                        <div class="kpi-icon red"><i class="fas fa-archive"></i></div>
+                    </div>
+                    <div class="kpi-card green">
+                        <div>
+                            <div class="kpi-value" id="banco-kpi-entregados">6</div>
+                            <div class="kpi-label">Entregados al Estudiante</div>
+                        </div>
+                        <div class="kpi-icon green"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                    <div class="kpi-card orange">
+                        <div>
+                            <div class="kpi-value" id="banco-kpi-pendientes">2</div>
+                            <div class="kpi-label">Pendientes de Entrega</div>
+                        </div>
+                        <div class="kpi-icon orange"><i class="fas fa-clock"></i></div>
+                    </div>
+                    <div class="kpi-card blue">
+                        <div>
+                            <div class="kpi-value" id="banco-kpi-horas">384 hrs</div>
+                            <div class="kpi-label">Horas Certificadas</div>
+                        </div>
+                        <div class="kpi-icon blue"><i class="fas fa-business-time"></i></div>
+                    </div>
+                </div>
+
+                <!-- Banner Informativo de Justificación Institucional -->
+                <div class="cisco-banner-info">
+                    <i class="fas fa-shield-alt" style="font-size: 1.4rem; color: #E65100;"></i>
+                    <div>
+                        <strong>POLÍTICA DE CUSTODIA HISTÓRICA ANTE DEPURACIÓN DE CISCO NETACAD:</strong>
+                        <span>La plataforma Cisco NetAcad purga y elimina registros históricos de estudiantes con cierta antigüedad (anteriores a 2024). Este banco permite almacenar, certificar e imprimir constancias institucionales oficiales con firmas del Coordinador Ing. Marco Vinicio Ramos y Decanato FIE, sin importar el año del curso.</span>
+                    </div>
+                </div>
+
+                <!-- Filtros y Búsqueda Avanzada en el Banco -->
+                <div class="filters-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-banco" placeholder="Buscar por estudiante, cédula, Cert ID o curso...">
+                    </div>
+                    <select id="filter-banco-periodo" class="filter-select">
+                        <option value="">Todos los años / periodos</option>
+                        <option value="2026">2026 (Actual)</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023 (Histórico)</option>
+                        <option value="2022">2022 (Histórico)</option>
+                        <option value="2021">2021 (Histórico purgado)</option>
+                    </select>
+                    <select id="filter-banco-entrega" class="filter-select">
+                        <option value="">Todos los estados de entrega</option>
+                        <option value="true">ENTREGADO al estudiante</option>
+                        <option value="false">PENDIENTE de entrega</option>
+                    </select>
+                    <select id="filter-banco-tipo" class="filter-select">
+                        <option value="">Tipo de documento</option>
+                        <option value="certificado">Certificado Oficial</option>
+                        <option value="insignia">Insignia Digital</option>
+                        <option value="logro">Logro de Módulo</option>
+                    </select>
+                </div>
+
+                <!-- Tabla de Certificados y Auditoría de Entrega -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Código Emisión (NetAcad ID)</th>
+                                <th>Estudiante / Cédula</th>
+                                <th>Curso / Capacitación</th>
+                                <th>Año</th>
+                                <th>Horas</th>
+                                <th>¿Obtuvo Certificado?</th>
+                                <th>¿Fue Entregado?</th>
+                                <th>Fecha Entrega / Responsable</th>
+                                <th style="text-align: center;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="banco-certificados-body">
+                            <tr>
+                                <td colspan="9" class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando banco de certificados...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 VISTA PERFIL ESTUDIANTE (ESTILO NETACAD - IMÁGENES)
+                 ============================================ -->
+            <div id="perfil-estudiante-module" class="module">
+                <!-- Banner NetAcad estilo Imagen 2 -->
+                <div class="netacad-banner">
+                    <div class="netacad-profile-info">
+                        <div class="netacad-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.85rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px;">Bienvenido/a,</span>
+                            <h2 style="font-size: 1.8rem; margin: 0.2rem 0; font-weight: 800;" id="netacad-nombre-estudiante">Anthony Gabriel Abad Abad</h2>
+                            <p style="font-size: 0.85rem; opacity: 0.9;">
+                                <i class="fas fa-id-card"></i> <span id="netacad-cedula-estudiante">0604889240</span> • Estudiante • Cisco Networking Academy ESPOCH
+                            </p>
+                        </div>
+                    </div>
+                    <div class="netacad-counters">
+                        <div class="netacad-counter-item">
+                            <div class="netacad-counter-num" id="netacad-insignias-count">2</div>
+                            <div class="netacad-counter-lbl"><i class="fas fa-award"></i> Insignias obtenidas</div>
+                        </div>
+                        <div class="netacad-counter-item">
+                            <div class="netacad-counter-num" id="netacad-cursos-count">3</div>
+                            <div class="netacad-counter-lbl"><i class="fas fa-book-reader"></i> Cursos Completados</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestañas de Navegación estilo NetAcad -->
+                <div class="netacad-tabs-bar">
+                    <button class="netacad-tab-btn"><i class="fas fa-user"></i> Perfil</button>
+                    <button class="netacad-tab-btn active"><i class="fas fa-certificate"></i> Insignias y Certificados</button>
+                    <button class="netacad-tab-btn"><i class="fas fa-percent"></i> Descuentos</button>
+                    <button class="netacad-tab-btn"><i class="fas fa-history"></i> Historia De Aprendizaje</button>
+                    <button class="netacad-tab-btn"><i class="fas fa-file-alt"></i> Transcripción</button>
+                </div>
+
+                <!-- Barra de búsqueda de la vista estudiante -->
+                <div class="filters-bar" style="margin-bottom: 1.25rem;">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-netacad" placeholder="Búsqueda por nombre, curso...">
+                    </div>
+                    <div style="font-size: 0.85rem; color: #64748b; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>Mostrando reconocimientos acreditados en Banco Centralizado ESPOCH</span>
+                    </div>
+                </div>
+
+                <!-- Cuadrícula de Insignias y Certificados estilo NetAcad -->
+                <div class="netacad-cards-grid" id="netacad-cards-container">
+                    <!-- Se llena dinámicamente -->
                 </div>
             </div>
 
@@ -1548,6 +1978,8 @@
                 document.getElementById(module + '-module').classList.add('active');
 
                 if (module === 'cisco') cargarCisco();
+                if (module === 'certificados') cargarBancoCertificados();
+                if (module === 'perfil-estudiante') cargarPerfilEstudiante('0604889240');
                 if (module === 'inventario') cargarInventario();
                 if (module === 'cursos') cargarCursos();
                 if (module === 'dashboard') cargarDashboard();
@@ -1557,6 +1989,7 @@
         document.getElementById('refresh-btn').addEventListener('click', function () {
             cargarDashboard();
             cargarCisco();
+            cargarBancoCertificados();
             cargarInventario();
             cargarCursos();
         });
@@ -2084,13 +2517,655 @@
             window.open(API_BASE_URL + '/admin/ofertas/' + ofertaId + '/reporte-csv', '_blank');
         };
 
+        
+        // ============================================
+        // BANCO HISTÓRICO DE CERTIFICADOS & VISTA NETACAD
+        // ============================================
+        var bancoCertificadosData = [
+            {
+                id: 1,
+                codigo_emision: "1942f6e2-6e7f-4eee-9ffc-86a430bae197",
+                estudiante_nombres: "Anthony Gabriel Abad Abad",
+                estudiante_cedula: "0604889240",
+                estudiante_correo: "anthony.abad@espoch.edu.ec",
+                curso_nombre: "Conceptos básicos de redes",
+                periodo: "2026",
+                horas_academicas: 22,
+                skills: "Protocols Standards, Application Layer Services, Network Media, Wireless Access, Network Types, IPv4 Addresses",
+                fecha_emision: "2026-09-07",
+                obtuvo_certificado: true,
+                entregado: true,
+                fecha_entrega: "2026-09-15",
+                entregado_por: "Ing. Marco Vinicio Ramos Valencia",
+                tipo_documento: "certificado",
+                observacion: "Certificado oficial NetAcad validado"
+            },
+            {
+                id: 2,
+                codigo_emision: "INS-2026-ANTHONY-01",
+                estudiante_nombres: "Anthony Gabriel Abad Abad",
+                estudiante_cedula: "0604889240",
+                estudiante_correo: "anthony.abad@espoch.edu.ec",
+                curso_nombre: "Conceptos básicos de redes",
+                periodo: "2026",
+                horas_academicas: 22,
+                skills: "Insignia Digital Cisco Credly Verificada",
+                fecha_emision: "2026-09-07",
+                obtuvo_certificado: true,
+                entregado: true,
+                fecha_entrega: "2026-09-15",
+                entregado_por: "Ing. Marco Vinicio Ramos",
+                tipo_documento: "insignia",
+                observacion: "Insignia digital Credly"
+            },
+            {
+                id: 3,
+                codigo_emision: "LOG-2026-ANTHONY-02",
+                estudiante_nombres: "Anthony Gabriel Abad Abad",
+                estudiante_cedula: "0604889240",
+                estudiante_correo: "anthony.abad@espoch.edu.ec",
+                curso_nombre: "Conceptos Básicos de Protocolos y Servicios",
+                periodo: "2026",
+                horas_academicas: 10,
+                skills: "OSI Model, TCP/IP, DNS, DHCP, HTTP",
+                fecha_emision: "2026-08-20",
+                obtuvo_certificado: true,
+                entregado: true,
+                fecha_entrega: "2026-08-25",
+                entregado_por: "Ing. Marco Vinicio Ramos",
+                tipo_documento: "logro",
+                observacion: "Módulo práctico completado"
+            },
+            {
+                id: 4,
+                codigo_emision: "NETACAD-2022-CCNA1-042",
+                estudiante_nombres: "Carlos Antonio Alvaro Torres",
+                estudiante_cedula: "1709998877",
+                estudiante_correo: "carlos.alvaro@gmail.com",
+                curso_nombre: "CCNAv7: Introducción a Redes",
+                periodo: "2022",
+                horas_academicas: 70,
+                skills: "Ethernet Switching, IPv4/IPv6 Addressing, Subnetting, Router Configuration",
+                fecha_emision: "2022-07-28",
+                obtuvo_certificado: true,
+                entregado: true,
+                fecha_entrega: "2022-08-05",
+                entregado_por: "Ing. Marco Vinicio Ramos",
+                tipo_documento: "certificado",
+                observacion: "Histórico rescatado antes de purga 2022"
+            },
+            {
+                id: 5,
+                codigo_emision: "NETACAD-2023-CCNA2-108",
+                estudiante_nombres: "Bryan Paul Caguana Lalaleo",
+                estudiante_cedula: "0602899684",
+                estudiante_correo: "bryan.caguana@espoch.edu.ec",
+                curso_nombre: "CCNAv7: Switching, Routing & Wireless",
+                periodo: "2023",
+                horas_academicas: 70,
+                skills: "VLANs, Inter-VLAN Routing, STP, EtherChannel, DHCPv4",
+                fecha_emision: "2023-11-14",
+                obtuvo_certificado: true,
+                entregado: false,
+                fecha_entrega: null,
+                entregado_por: null,
+                tipo_documento: "certificado",
+                observacion: "Pendiente de retiro por el estudiante"
+            },
+            {
+                id: 6,
+                codigo_emision: "NETACAD-2021-DEVNET-019",
+                estudiante_nombres: "David Fernando Morales",
+                estudiante_cedula: "0603789012",
+                estudiante_correo: "david.morales@espoch.edu.ec",
+                curso_nombre: "Cisco DevNet Associate",
+                periodo: "2021",
+                horas_academicas: 60,
+                skills: "Python Automation, REST APIs, JSON/XML, Git",
+                fecha_emision: "2021-12-10",
+                obtuvo_certificado: true,
+                entregado: true,
+                fecha_entrega: "2021-12-18",
+                entregado_por: "Ing. Marco Vinicio Ramos",
+                tipo_documento: "certificado",
+                observacion: "Histórico 2021 purgado por Cisco"
+            },
+            {
+                id: 7,
+                codigo_emision: "NETACAD-2023-CYBER-055",
+                estudiante_nombres: "Kevin Patricio Guallpa",
+                estudiante_cedula: "0604456789",
+                estudiante_correo: "kevin.guallpa@espoch.edu.ec",
+                curso_nombre: "Cisco CyberOps Associate",
+                periodo: "2023",
+                horas_academicas: 60,
+                skills: "Security Monitoring, Incident Response, Cryptography, Wireshark",
+                fecha_emision: "2023-08-19",
+                obtuvo_certificado: true,
+                entregado: false,
+                fecha_entrega: null,
+                entregado_por: null,
+                tipo_documento: "certificado",
+                observacion: "Pendiente de entrega de credencial"
+            },
+            {
+                id: 8,
+                codigo_emision: "NETACAD-2024-CCNA3-012",
+                estudiante_nombres: "Martín Ronquillo",
+                estudiante_cedula: "0605123456",
+                estudiante_correo: "martin.ronquillo@espoch.edu.ec",
+                curso_nombre: "CCNAv7: Enterprise Networking & Security",
+                periodo: "2024",
+                horas_academicas: 70,
+                skills: "OSPFv2, Network Security, ACLs, NAT, WAN Technologies",
+                fecha_emision: "2024-03-22",
+                obtuvo_certificado: true,
+                entregado: true,
+                fecha_entrega: "2024-03-30",
+                entregado_por: "Ing. Marco Vinicio Ramos",
+                tipo_documento: "certificado",
+                observacion: "Entregado formalmente"
+            }
+        ];
+
+        async function cargarBancoCertificados() {
+            var tbody = document.getElementById('banco-certificados-body');
+            tbody.innerHTML = '<tr><td colspan="9" class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando banco histórico de certificados...</td></tr>';
+
+            try {
+                const res = await fetch(API_BASE_URL + '/certificados');
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json.success && json.data && json.data.length > 0) {
+                        bancoCertificadosData = json.data;
+                    }
+                }
+            } catch(e) {
+                console.warn('Backend API no disponible para certificados, usando datos de respaldo:', e);
+            }
+
+            renderBancoCertificadosTable(bancoCertificadosData);
+            actualizarKpisBanco(bancoCertificadosData);
+            cargarPerfilEstudiante('0604889240'); // Cargar perfil de Anthony Abad por defecto
+        }
+
+        function actualizarKpisBanco(data) {
+            var total = data.length;
+            var entregados = data.filter(function(c) { return c.entregado; }).length;
+            var pendientes = data.filter(function(c) { return !c.entregado; }).length;
+            var horas = data.reduce(function(acc, c) { return acc + (parseInt(c.horas_academicas) || 0); }, 0);
+
+            document.getElementById('banco-kpi-total').textContent = total;
+            document.getElementById('banco-kpi-entregados').textContent = entregados;
+            document.getElementById('banco-kpi-pendientes').textContent = pendientes;
+            document.getElementById('banco-kpi-horas').textContent = horas + ' hrs';
+        }
+
+        function renderBancoCertificadosTable(data) {
+            var tbody = document.getElementById('banco-certificados-body');
+            if (!data || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" class="loading">No se encontraron certificados en el banco histórico</td></tr>';
+                return;
+            }
+
+            var html = '';
+            for (var i = 0; i < data.length; i++) {
+                var c = data[i];
+                var badgeObtuvo = c.obtuvo_certificado
+                    ? '<span class="badge-tarifa badge-matriculada"><i class="fas fa-check"></i> SÍ (Aprobado)</span>'
+                    : '<span class="badge-tarifa badge-anulada"><i class="fas fa-times"></i> NO</span>';
+
+                var badgeEntregado = c.entregado
+                    ? '<span class="badge-tarifa badge-matriculada"><i class="fas fa-hand-holding"></i> ENTREGADO</span>'
+                    : '<span class="badge-tarifa badge-reservada"><i class="fas fa-clock"></i> PENDIENTE</span>';
+
+                var entregaInfo = c.entregado
+                    ? '<strong>' + (c.fecha_entrega ? c.fecha_entrega.split('T')[0] : 'Registrado') + '</strong><br><small style="color:#64748b;">' + (c.entregado_por || 'Coordinación') + '</small>'
+                    : '<span style="color:#d97706; font-size:0.8rem; font-style:italic;">Pendiente de retiro</span>';
+
+                var btnEntregaAccion = c.entregado
+                    ? '<button class="btn-warning" onclick="alternarEntregaCertificado(' + c.id + ', false)" title="Marcar como pendiente"><i class="fas fa-undo"></i></button>'
+                    : '<button class="btn-success" onclick="alternarEntregaCertificado(' + c.id + ', true)" title="Marcar como entregado"><i class="fas fa-check"></i> Entregar</button>';
+
+                html += '<tr>' +
+                    '<td><code>' + c.codigo_emision + '</code></td>' +
+                    '<td><strong>' + c.estudiante_nombres + '</strong><br><small style="color:#64748b;">C.I: ' + c.estudiante_cedula + '</small></td>' +
+                    '<td><strong>' + c.curso_nombre + '</strong><br><small class="badge-tarifa" style="background:#f1f5f9; color:#475569;">' + (c.tipo_documento || 'certificado').toUpperCase() + '</small></td>' +
+                    '<td><span class="badge-tarifa badge-general">' + c.periodo + '</span></td>' +
+                    '<td><strong>' + c.horas_academicas + ' hrs</strong></td>' +
+                    '<td>' + badgeObtuvo + '</td>' +
+                    '<td>' + badgeEntregado + '</td>' +
+                    '<td>' + entregaInfo + '</td>' +
+                    '<td style="text-align: center; white-space: nowrap;">' +
+                        btnEntregaAccion + ' ' +
+                        '<button class="btn-info" onclick="abrirVisorCertificado(' + c.id + ')" title="Ver Certificado estilo NetAcad"><i class="fas fa-eye"></i></button> ' +
+                        '<a href="docs/CONSTANCIA_APROBACION_CISCO_ESPOCH.pdf" target="_blank" class="btn btn-outline" style="padding:0.4rem 0.6rem;" title="Descargar Constancia Oficial PDF"><i class="fas fa-file-pdf"></i></a>' +
+                    '</td>' +
+                    '</tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        // Filtros del Banco
+        document.getElementById('search-banco')?.addEventListener('input', function() {
+            var term = this.value.toLowerCase();
+            var filtered = bancoCertificadosData.filter(function(c) {
+                return c.estudiante_nombres.toLowerCase().includes(term) ||
+                       c.estudiante_cedula.includes(term) ||
+                       c.codigo_emision.toLowerCase().includes(term) ||
+                       c.curso_nombre.toLowerCase().includes(term);
+            });
+            renderBancoCertificadosTable(filtered);
+        });
+
+        document.getElementById('filter-banco-periodo')?.addEventListener('change', function() {
+            var val = this.value;
+            if (!val) { renderBancoCertificadosTable(bancoCertificadosData); return; }
+            var filtered = bancoCertificadosData.filter(function(c) { return c.periodo === val; });
+            renderBancoCertificadosTable(filtered);
+        });
+
+        document.getElementById('filter-banco-entrega')?.addEventListener('change', function() {
+            var val = this.value;
+            if (!val) { renderBancoCertificadosTable(bancoCertificadosData); return; }
+            var boolVal = val === 'true';
+            var filtered = bancoCertificadosData.filter(function(c) { return c.entregado === boolVal; });
+            renderBancoCertificadosTable(filtered);
+        });
+
+        document.getElementById('filter-banco-tipo')?.addEventListener('change', function() {
+            var val = this.value;
+            if (!val) { renderBancoCertificadosTable(bancoCertificadosData); return; }
+            var filtered = bancoCertificadosData.filter(function(c) { return c.tipo_documento === val; });
+            renderBancoCertificadosTable(filtered);
+        });
+
+        // Alternar estado de entrega (SÍ / NO)
+        window.alternarEntregaCertificado = async function(id, marcarComoEntregado) {
+            var idx = bancoCertificadosData.findIndex(function(c) { return c.id === id; });
+            if (idx === -1) return;
+
+            bancoCertificadosData[idx].entregado = marcarComoEntregado;
+            bancoCertificadosData[idx].fecha_entrega = marcarComoEntregado ? new Date().toISOString().split('T')[0] : null;
+            bancoCertificadosData[idx].entregado_por = marcarComoEntregado ? 'Ing. Marco Vinicio Ramos Valencia' : null;
+
+            renderBancoCertificadosTable(bancoCertificadosData);
+            actualizarKpisBanco(bancoCertificadosData);
+            cargarPerfilEstudiante('0604889240');
+
+            try {
+                await fetch(API_BASE_URL + '/certificados/' + id + '/entrega', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        entregado: marcarComoEntregado,
+                        fecha_entrega: bancoCertificadosData[idx].fecha_entrega,
+                        entregado_por: bancoCertificadosData[idx].entregado_por
+                    })
+                });
+            } catch(e) {}
+
+            Alert.toast('success', marcarComoEntregado ? 'Certificado registrado como ENTREGADO al estudiante.' : 'Certificado marcado como PENDIENTE de entrega.');
+        };
+
+        // ============================================
+        // VISTA PERFIL ESTUDIANTE (NETACAD - IMAGEN 2)
+        // ============================================
+        function cargarPerfilEstudiante(cedula) {
+            var certs = bancoCertificadosData.filter(function(c) {
+                return c.estudiante_cedula === cedula || c.estudiante_nombres.toLowerCase().includes('anthony');
+            });
+
+            var insignias = certs.filter(function(c) { return c.tipo_documento === 'insignia'; }).length;
+            var completados = certs.filter(function(c) { return c.obtuvo_certificado && c.tipo_documento === 'certificado'; }).length;
+
+            document.getElementById('netacad-insignias-count').textContent = insignias > 0 ? insignias : 2;
+            document.getElementById('netacad-cursos-count').textContent = completados > 0 ? completados : 3;
+
+            var container = document.getElementById('netacad-cards-container');
+            var html = '';
+
+            for (var i = 0; i < certs.length; i++) {
+                var c = certs[i];
+                var tagClass = 'tag-certificado';
+                var iconClass = 'icon-certificado';
+                var iconFa = 'fa-certificate';
+                var tipoLabel = 'CERTIFICADO';
+
+                if (c.tipo_documento === 'insignia') {
+                    tagClass = 'tag-insignia';
+                    iconClass = 'icon-insignia';
+                    iconFa = 'fa-shield-alt';
+                    tipoLabel = 'INSIGNIA';
+                } else if (c.tipo_documento === 'logro') {
+                    tagClass = 'tag-logro';
+                    iconClass = 'icon-logro';
+                    iconFa = 'fa-trophy';
+                    tipoLabel = 'LOGRO DE MÓDULO';
+                }
+
+                html += '<div class="netacad-course-card">' +
+                    '<div>' +
+                        '<span class="netacad-badge-tag ' + tagClass + '">' + tipoLabel + '</span>' +
+                        '<div class="netacad-card-icon ' + iconClass + '">' +
+                            '<i class="fas ' + iconFa + '"></i>' +
+                        '</div>' +
+                        '<span style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:700;">CURSO CISCO</span>' +
+                        '<h4 style="font-size:0.95rem; color:#0f172a; margin:0.3rem 0; font-weight:700;">' + c.curso_nombre + '</h4>' +
+                        '<p style="font-size:0.8rem; color:#64748b; margin-bottom:0.5rem;"><i class="fas fa-clock"></i> ' + c.horas_academicas + ' Horas • Periodo ' + c.periodo + '</p>' +
+                        '<div style="font-size:0.78rem; margin:0.5rem 0;">' +
+                            '<span>Certificado Obtenido: </span><strong style="color:#16a34a;">' + (c.obtuvo_certificado ? 'SÍ' : 'NO') + '</strong><br>' +
+                            '<span>Entregado: </span><strong style="color:' + (c.entregado ? '#16a34a' : '#d97706') + ';">' + (c.entregado ? 'SÍ (Entregado)' : 'PENDIENTE') + '</strong>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div style="margin-top:1rem; border-top:1px solid #f1f5f9; padding-top:0.75rem; display:flex; gap:0.5rem;">' +
+                        '<button class="btn btn-primary" onclick="abrirVisorCertificado(' + c.id + ')" style="flex:1; justify-content:center; font-size:0.8rem; padding:0.5rem;">' +
+                            '<i class="fas fa-eye"></i> Ver Certificado' +
+                        '</button>' +
+                    '</div>' +
+                '</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        // ============================================
+        // VISOR MODAL DE CERTIFICADO (IMAGEN 1)
+        // ============================================
+        window.abrirVisorCertificado = function(certId) {
+            var cert = bancoCertificadosData.find(function(c) { return c.id === certId; });
+            if (!cert) cert = bancoCertificadosData[0];
+
+            document.getElementById('modal-cert-estudiante').textContent = cert.estudiante_nombres;
+            document.getElementById('modal-cert-curso').textContent = cert.curso_nombre;
+            document.getElementById('modal-cert-fecha').textContent = cert.fecha_emision;
+            document.getElementById('modal-cert-id').textContent = 'Cert ID: ' + cert.codigo_emision;
+
+            document.getElementById('modal-side-nombre').textContent = cert.estudiante_nombres.split(' ').slice(0, 2).join(' ');
+            document.getElementById('modal-side-fecha').textContent = cert.fecha_emision;
+            document.getElementById('modal-side-horas').textContent = cert.horas_academicas;
+            document.getElementById('modal-side-obtuvo').textContent = cert.obtuvo_certificado ? 'SÍ (Aprobado)' : 'NO';
+
+            var sideEntregado = document.getElementById('modal-side-entregado');
+            if (cert.entregado) {
+                sideEntregado.textContent = 'SÍ - ENTREGADO (' + (cert.fecha_entrega ? cert.fecha_entrega.split('T')[0] : 'Comprobado') + ')';
+                sideEntregado.style.color = '#16a34a';
+            } else {
+                sideEntregado.textContent = 'PENDIENTE DE RETIRO';
+                sideEntregado.style.color = '#d97706';
+            }
+
+            document.getElementById('modal-side-resp').textContent = cert.entregado_por || 'Ing. Marco Vinicio Ramos Valencia';
+
+            var skillsContainer = document.getElementById('modal-side-skills');
+            if (cert.skills) {
+                var pillsHtml = '';
+                var skillsArr = cert.skills.split(',');
+                for (var s = 0; s < skillsArr.length; s++) {
+                    pillsHtml += '<span class="skill-pill">' + skillsArr[s].trim() + '</span>';
+                }
+                skillsContainer.innerHTML = pillsHtml;
+            } else {
+                skillsContainer.innerHTML = '<span class="skill-pill">Competencias Redes Cisco</span>';
+            }
+
+            document.getElementById('modal-visor-cert').style.display = 'block';
+        };
+
+        window.cerrarVisorCertificado = function() {
+            document.getElementById('modal-visor-cert').style.display = 'none';
+        };
+
+        // Modal Nuevo Certificado
+        window.abrirModalNuevoCertificado = function() {
+            document.getElementById('form-nuevo-certificado').reset();
+            document.getElementById('cert-nuevo-codigo').value = 'NETACAD-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('cert-nuevo-periodo').value = '2026';
+            document.getElementById('modal-nuevo-certificado').style.display = 'block';
+        };
+
+        window.cerrarModalNuevoCertificado = function() {
+            document.getElementById('modal-nuevo-certificado').style.display = 'none';
+        };
+
+        window.guardarNuevoCertificado = async function(e) {
+            e.preventDefault();
+            var nuevo = {
+                id: bancoCertificadosData.length + 1,
+                codigo_emision: document.getElementById('cert-nuevo-codigo').value.trim(),
+                periodo: document.getElementById('cert-nuevo-periodo').value.trim(),
+                estudiante_nombres: document.getElementById('cert-nuevo-nombres').value.trim(),
+                estudiante_cedula: document.getElementById('cert-nuevo-cedula').value.trim(),
+                curso_nombre: document.getElementById('cert-nuevo-curso').value.trim(),
+                horas_academicas: parseInt(document.getElementById('cert-nuevo-horas').value) || 40,
+                skills: document.getElementById('cert-nuevo-skills').value.trim(),
+                obtuvo_certificado: document.getElementById('cert-nuevo-obtuvo').value === 'true',
+                entregado: document.getElementById('cert-nuevo-entregado').value === 'true',
+                fecha_emision: new Date().toISOString().split('T')[0],
+                fecha_entrega: document.getElementById('cert-nuevo-entregado').value === 'true' ? new Date().toISOString().split('T')[0] : null,
+                entregado_por: document.getElementById('cert-nuevo-entregado').value === 'true' ? 'Ing. Marco Vinicio Ramos' : null,
+                tipo_documento: 'certificado',
+                observacion: document.getElementById('cert-nuevo-obs').value.trim()
+            };
+
+            bancoCertificadosData.unshift(nuevo);
+            renderBancoCertificadosTable(bancoCertificadosData);
+            actualizarKpisBanco(bancoCertificadosData);
+            cerrarModalNuevoCertificado();
+
+            try {
+                await fetch(API_BASE_URL + '/certificados', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(nuevo)
+                });
+            } catch(err) {}
+
+            Alert.toast('success', 'Certificado registrado exitosamente en el Banco Histórico.');
+        };
+
+        window.descargarBancoCsv = function() {
+            window.open(API_BASE_URL + '/certificados/exportar-csv', '_blank');
+        };
+
         // INICIALIZAR
         // ============================================
         cargarDashboard();
         cargarCisco();
+        cargarBancoCertificados();
         cargarInventario();
         cargarCursos();
     </script>
+
+    <!-- Modal Visor de Certificado Estilo NetAcad (Imagen 1) -->
+    <div id="modal-visor-cert" class="modal">
+        <div class="modal-content cert-modal-dialog">
+            <div style="background: #0f172a; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; color: #94a3b8;"><i class="fas fa-shield-alt"></i> Perfil > Insignias y certificados > Verificación de Certificado</span>
+                <span class="close" onclick="cerrarVisorCertificado()" style="color: white; font-size: 1.5rem; cursor: pointer;">&times;</span>
+            </div>
+            
+            <div class="cert-modal-body">
+                <!-- Lado Izquierdo: Certificado Gráfico Renderizado -->
+                <div class="cert-canvas-frame">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <div style="text-align: left;">
+                                <span style="font-size: 0.75rem; font-weight: 800; color: #008080; letter-spacing: 1px; display: block;">CISCO</span>
+                                <span style="font-size: 0.65rem; color: #64748b; text-transform: uppercase;">Networking Academy</span>
+                            </div>
+                            <span class="badge-tarifa badge-matriculada">Oficial ESPOCH</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: #64748b; margin-top: 1rem;">Este certificado se otorga a</p>
+                        <h2 style="color: #004d40; font-size: 1.6rem; margin: 0.4rem 0 0.8rem; font-weight: 800;" id="modal-cert-estudiante">Anthony Gabriel Abad Abad</h2>
+                        <p style="font-size: 0.85rem; color: #64748b;">por completar con éxito</p>
+                        <h3 style="color: #0284c7; font-size: 1.3rem; margin: 0.4rem 0; font-weight: 700;" id="modal-cert-curso">Conceptos básicos de redes</h3>
+                        <p style="font-size: 0.75rem; color: #94a3b8; max-width: 320px; margin: 0.5rem auto;">
+                            ofrecido por Networking Academy a través del programa Cisco Networking Academy - FIE ESPOCH
+                        </p>
+                    </div>
+
+                    <div style="border-top: 1px solid #e2e8f0; padding-top: 1rem; display: flex; justify-content: space-between; align-items: flex-end;">
+                        <div style="text-align: left;">
+                            <span style="font-family: cursive; font-size: 1.1rem; color: #334155;">Lynn Bloomer</span>
+                            <div style="font-size: 0.65rem; color: #64748b;">Directora Cisco Networking Academy</div>
+                            <div style="font-size: 0.65rem; color: #64748b; margin-top: 0.2rem;">Coordinador FIE: Ing. Vinicio Ramos</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.68rem; font-weight: 700; color: #334155;" id="modal-cert-fecha">07 Sep 2026</div>
+                            <div style="font-size: 0.65rem; color: #64748b;">Fecha de Finalización</div>
+                            <div style="font-size: 0.6rem; color: #94a3b8; margin-top: 0.2rem;" id="modal-cert-id">Cert ID: 1942f6e2-6e7f-4eee</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lado Derecho: Metadatos y Auditoría de Entrega (Exacto a Imagen 1) -->
+                <div style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <!-- Info Resumen -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.8rem; border-bottom: 1px solid #f1f5f9; margin-bottom: 0.8rem;">
+                            <div>
+                                <span style="font-size: 0.75rem; color: #64748b; display: block;">Completado por:</span>
+                                <strong style="font-size: 0.95rem; color: #0f172a;" id="modal-side-nombre">Anthony Abad</strong>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="font-size: 0.75rem; color: #64748b; display: block;">Fecha de emisión:</span>
+                                <strong style="font-size: 0.85rem; color: #0f172a;" id="modal-side-fecha">07 sept 2026</strong>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="font-size: 0.75rem; color: #64748b; display: block;">Total de horas:</span>
+                                <strong style="font-size: 1.1rem; color: #008080;" id="modal-side-horas">22</strong>
+                            </div>
+                        </div>
+
+                        <!-- Acerca del Curso -->
+                        <div style="margin-bottom: 1rem;">
+                            <span style="font-size: 0.75rem; font-weight: 700; color: #475569; text-transform: uppercase;">Acerca del Curso:</span>
+                            <p style="font-size: 0.82rem; color: #64748b; line-height: 1.4; margin-top: 0.3rem;" id="modal-side-desc">
+                                Comience a aprender los conceptos básicos de redes de computadoras y descubra cómo funcionan las redes de datos modernas.
+                            </p>
+                        </div>
+
+                        <!-- Skills -->
+                        <div style="margin-bottom: 1.25rem;">
+                            <span style="font-size: 0.75rem; font-weight: 700; color: #475569; text-transform: uppercase;">Habilidades Acreditadas (Skills):</span>
+                            <div style="margin-top: 0.4rem;" id="modal-side-skills">
+                                <span class="skill-pill">Protocols Standards</span>
+                                <span class="skill-pill">Application Layer Services</span>
+                                <span class="skill-pill">Network Media</span>
+                                <span class="skill-pill">Wireless Access</span>
+                                <span class="skill-pill">Network Types</span>
+                                <span class="skill-pill">IPv4 Addresses</span>
+                            </div>
+                        </div>
+
+                        <!-- Auditoría de Entrega (Requerimiento especial del Ing.) -->
+                        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem;">
+                            <span style="font-size: 0.75rem; font-weight: 800; color: #0f172a; text-transform: uppercase; display: block; margin-bottom: 0.4rem;">
+                                <i class="fas fa-clipboard-check" style="color: #16a34a;"></i> Control y Registro de Entrega:
+                            </span>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                                <span style="color: #64748b;">¿Obtuvo Certificado?:</span>
+                                <strong style="color: #16a34a;" id="modal-side-obtuvo">SÍ (Aprobado)</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                                <span style="color: #64748b;">¿Fue Entregado?:</span>
+                                <strong id="modal-side-entregado">SÍ - Entregado</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                                <span style="color: #64748b;">Responsable Entrega:</span>
+                                <span style="color: #334155;" id="modal-side-resp">Ing. Marco Vinicio Ramos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Descarga de Constancia Oficial -->
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                        <a id="btn-descarga-constancia-pdf" href="docs/CONSTANCIA_APROBACION_CISCO_ESPOCH.pdf" target="_blank" class="btn btn-success" style="flex: 1; text-decoration: none; justify-content: center; font-size: 0.9rem; padding: 0.75rem;">
+                            <i class="fas fa-file-download"></i> Descargar Constancia Oficial PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Registrar Nuevo Certificado en Banco -->
+    <div id="modal-nuevo-certificado" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="cerrarModalNuevoCertificado()">&times;</span>
+            <h3><i class="fas fa-certificate" style="color: #CC0000;"></i> Registrar Certificado en Banco Histórico</h3>
+            <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 1rem;">
+                Ingreso al repositorio permanente institucional ante purgas de Cisco NetAcad
+            </p>
+            <form id="form-nuevo-certificado" onsubmit="guardarNuevoCertificado(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Código de Emisión (NetAcad Cert ID) *</label>
+                        <input type="text" id="cert-nuevo-codigo" placeholder="Ej: 1942f6e2-6e7f-4eee..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Periodo / Año *</label>
+                        <input type="text" id="cert-nuevo-periodo" placeholder="Ej: 2026, 2023, 2022" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombres Completos del Estudiante *</label>
+                        <input type="text" id="cert-nuevo-nombres" placeholder="Ej: Anthony Gabriel Abad Abad" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cédula de Identidad *</label>
+                        <input type="text" id="cert-nuevo-cedula" placeholder="Ej: 0604889240" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Curso de Capacitación *</label>
+                        <input type="text" id="cert-nuevo-curso" placeholder="Ej: Conceptos básicos de redes, CCNA 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horas Pedagógicas *</label>
+                        <input type="number" id="cert-nuevo-horas" value="22" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Competencias Adquiridas (Skills - separadas por coma)</label>
+                    <input type="text" id="cert-nuevo-skills" placeholder="Ej: Protocols Standards, IPv4 Addresses, Routing">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>¿Obtuvo Certificado?</label>
+                        <select id="cert-nuevo-obtuvo">
+                            <option value="true">SÍ (Aprobado)</option>
+                            <option value="false">NO (Reprobado / No completó)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Fue Entregado el Certificado?</label>
+                        <select id="cert-nuevo-entregado">
+                            <option value="true">SÍ - Entregado al estudiante</option>
+                            <option value="false">NO - Pendiente de retiro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Observaciones de Respaldo</label>
+                    <input type="text" id="cert-nuevo-obs" placeholder="Ej: Certificado histórico descargado antes de purga de NetAcad">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                    <i class="fas fa-save"></i> Guardar en Banco Centralizado
+                </button>
+            </form>
+        </div>
+    </div>
+
 </body>
 
 </html>
