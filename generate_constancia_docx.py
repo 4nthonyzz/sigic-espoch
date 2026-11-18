@@ -72,7 +72,7 @@ def create_constancia_docx():
     r_hc.font.color.rgb = RGBColor(178, 34, 34)
 
     p_body.add_run(
-        "El/La estudiante ANTHONY GABRIEL ABAD ABAD, portador(a) de la cédula de ciudadanía N° 0604889240 y correo "
+        "El/La estudiante ANTHONY PAUL ABAD ROMERO, portador(a) de la cédula de ciudadanía N° 0604889240 y correo "
         "institucional anthony.abad@espoch.edu.ec, cursó y aprobó satisfactoriamente con aprovechamiento y cumplimiento "
         "total de requerimientos teóricos y prácticos el curso de capacitación especializada de nivel profesional:\n"
     )

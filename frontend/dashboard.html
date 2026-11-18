@@ -1138,7 +1138,7 @@
                                 </div>
                             </div>
                             <div class="doc-meta">
-                                <span><i class="fas fa-users"></i> Anthony Abad & Martín Ronquillo</span>
+                                <span><i class="fas fa-users"></i> Anthony Paul Abad Romero & Martín Ronquillo</span>
                                 <span class="badge-tarifa badge-general">Medio Ciclo</span>
                             </div>
                         </div>
@@ -1353,7 +1353,7 @@
                         </div>
                         <div>
                             <span style="font-size: 0.85rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px;">Bienvenido/a,</span>
-                            <h2 style="font-size: 1.8rem; margin: 0.2rem 0; font-weight: 800;" id="netacad-nombre-estudiante">Anthony Gabriel Abad Abad</h2>
+                            <h2 style="font-size: 1.8rem; margin: 0.2rem 0; font-weight: 800;" id="netacad-nombre-estudiante">Anthony Paul Abad Romero</h2>
                             <p style="font-size: 0.85rem; opacity: 0.9;">
                                 <i class="fas fa-id-card"></i> <span id="netacad-cedula-estudiante">0604889240</span> • Estudiante • Cisco Networking Academy ESPOCH
                             </p>
@@ -1371,29 +1371,280 @@
                     </div>
                 </div>
 
-                <!-- Pestañas de Navegación estilo NetAcad -->
+                <!-- Pestañas de Navegación estilo NetAcad (Completamente Interactivas) -->
                 <div class="netacad-tabs-bar">
-                    <button class="netacad-tab-btn"><i class="fas fa-user"></i> Perfil</button>
-                    <button class="netacad-tab-btn active"><i class="fas fa-certificate"></i> Insignias y Certificados</button>
-                    <button class="netacad-tab-btn"><i class="fas fa-percent"></i> Descuentos</button>
-                    <button class="netacad-tab-btn"><i class="fas fa-history"></i> Historia De Aprendizaje</button>
-                    <button class="netacad-tab-btn"><i class="fas fa-file-alt"></i> Transcripción</button>
+                    <button class="netacad-tab-btn" data-space="perfil"><i class="fas fa-user"></i> Perfil</button>
+                    <button class="netacad-tab-btn active" data-space="insignias"><i class="fas fa-certificate"></i> Insignias y Certificados</button>
+                    <button class="netacad-tab-btn" data-space="descuentos"><i class="fas fa-percent"></i> Descuentos</button>
+                    <button class="netacad-tab-btn" data-space="historia"><i class="fas fa-history"></i> Historia De Aprendizaje</button>
+                    <button class="netacad-tab-btn" data-space="transcripcion"><i class="fas fa-file-alt"></i> Transcripción</button>
                 </div>
 
-                <!-- Barra de búsqueda de la vista estudiante -->
-                <div class="filters-bar" style="margin-bottom: 1.25rem;">
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" id="search-netacad" placeholder="Búsqueda por nombre, curso...">
-                    </div>
-                    <div style="font-size: 0.85rem; color: #64748b; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
-                        <span>Mostrando reconocimientos acreditados en Banco Centralizado ESPOCH</span>
+                <!-- ========================================================
+                     ESPACIO 1: PERFIL DEL ESTUDIANTE
+                     ======================================================== -->
+                <div id="netacad-space-perfil" class="netacad-space" style="display: none;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <!-- Ficha de Datos Personales y Académicos -->
+                        <div class="doc-card" style="border-left: 4px solid #008080;">
+                            <h3 style="color: #0d3d38; font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-id-card-alt" style="color: #008080;"></i> Información del Estudiante
+                            </h3>
+                            <div style="font-size: 0.88rem; line-height: 1.8;">
+                                <p><strong>Nombres y Apellidos:</strong> <span style="color: #0d3d38; font-weight: 700;">Anthony Paul Abad Romero</span></p>
+                                <p><strong>Cédula de Identidad:</strong> 0604889240</p>
+                                <p><strong>Correo Institucional:</strong> anthony.abad@espoch.edu.ec</p>
+                                <p><strong>Institución:</strong> Escuela Superior Politécnica de Chimborazo (ESPOCH)</p>
+                                <p><strong>Facultad:</strong> Facultad de Informática y Electrónica (FIE)</p>
+                                <p><strong>Carrera:</strong> Tecnologías de la Información / Telecomunicaciones</p>
+                                <p><strong>Rol en Cisco Academy:</strong> Estudiante Activo • Networking Academy</p>
+                                <p><strong>Estado de Cuenta:</strong> <span class="badge-tarifa badge-matriculada">Verificado y Activo</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Estado de Certificación y Récord Institucional -->
+                        <div class="doc-card" style="border-left: 4px solid #16a34a;">
+                            <h3 style="color: #16a34a; font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-award" style="color: #16a34a;"></i> Récord y Custodia Institucional
+                            </h3>
+                            <div style="font-size: 0.88rem; line-height: 1.8;">
+                                <p><strong>ID Alumno NetAcad:</strong> <code>CISCO-ESPOCH-0604889240</code></p>
+                                <p><strong>Horas Acreditadas Totales:</strong> <strong style="color: #008080; font-size: 1rem;">102 Horas Pedagógicas</strong></p>
+                                <p><strong>Cursos Aprobados:</strong> 3 Programas Cisco</p>
+                                <p><strong>Insignias Digitales:</strong> 2 Credly Badges Verificadas</p>
+                                <p><strong>Certificados en Banco Histórico:</strong> <span class="badge-tarifa badge-matriculada">Registrado al 100%</span></p>
+                                <p><strong>Estado de Entrega:</strong> <span style="color: #16a34a; font-weight: 700;"><i class="fas fa-check-double"></i> Entregado al estudiante</span></p>
+                                <p><strong>Coordinador Responsable:</strong> Ing. Marco Vinicio Ramos Valencia, Mgs.</p>
+                            </div>
+                            <div style="margin-top: 1rem; border-top: 1px solid #f1f5f9; padding-top: 0.75rem;">
+                                <a href="docs/CONSTANCIA_APROBACION_CISCO_ESPOCH.pdf" target="_blank" class="btn btn-primary" style="width: 100%; text-decoration: none; justify-content: center;">
+                                    <i class="fas fa-file-pdf"></i> Ver Constancia Oficial de Aprobación
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Cuadrícula de Insignias y Certificados estilo NetAcad -->
-                <div class="netacad-cards-grid" id="netacad-cards-container">
-                    <!-- Se llena dinámicamente -->
+                <!-- ========================================================
+                     ESPACIO 2: INSIGNIAS Y CERTIFICADOS (ACTIVO POR DEFECTO)
+                     ======================================================== -->
+                <div id="netacad-space-insignias" class="netacad-space">
+                    <!-- Barra de búsqueda de la vista estudiante -->
+                    <div class="filters-bar" style="margin-bottom: 1.25rem;">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-netacad" placeholder="Búsqueda por nombre, curso...">
+                        </div>
+                        <div style="font-size: 0.85rem; color: #64748b; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>Mostrando reconocimientos acreditados en Banco Centralizado ESPOCH</span>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de Insignias y Certificados estilo NetAcad -->
+                    <div class="netacad-cards-grid" id="netacad-cards-container">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- ========================================================
+                     ESPACIO 3: DESCUENTOS Y VOUCHERS CISCO
+                     ======================================================== -->
+                <div id="netacad-space-descuentos" class="netacad-space" style="display: none;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <div class="cisco-banner-info">
+                            <i class="fas fa-tags" style="font-size: 1.4rem; color: #E65100;"></i>
+                            <div>
+                                <strong>VOUCHERS DE DESCUENTO PARA EXÁMENES INTERNACIONALES CISCO:</strong>
+                                <span>Por haber aprobado los cursos con calificación superior al 75%, tienes derecho a canjear vouchers de descuento oficial para certificaciones internacionales rendidas en Pearson VUE.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+                        <!-- Voucher CCNA -->
+                        <div class="doc-card" style="border-left: 5px solid #008080;">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                                    <span class="badge-tarifa badge-matriculada">58% DESCUENTO</span>
+                                    <span style="font-size: 0.75rem; color: #64748b;"><i class="fas fa-clock"></i> Válido hasta Dic 2026</span>
+                                </div>
+                                <h3 style="color: #0d3d38; font-size: 1.1rem; margin-bottom: 0.4rem;">Cisco Certified Network Associate (CCNA 200-301)</h3>
+                                <p style="font-size: 0.82rem; color: #64748b; line-height: 1.4; margin-bottom: 1rem;">
+                                    Descuento oficial del 58% para el examen de certificación global CCNA en centros Pearson VUE o examen supervisado en línea.
+                                </p>
+                                <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 0.75rem; margin-bottom: 1rem;">
+                                    <span style="font-size: 0.75rem; color: #64748b; display: block;">Código de Voucher:</span>
+                                    <code style="font-size: 1rem; font-weight: 700; color: #008080;">VOUCHER-CCNA-2026-ESPOCH-75</code>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.8rem; color: #16a34a; font-weight: 600; display: flex; align-items: center; gap: 0.4rem;">
+                                <i class="fas fa-check-circle"></i> Elegibilidad Verificada: Aprobado con 97.0/100
+                            </div>
+                        </div>
+
+                        <!-- Voucher CyberOps -->
+                        <div class="doc-card" style="border-left: 5px solid #0284c7;">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                                    <span class="badge-tarifa badge-general">50% DESCUENTO</span>
+                                    <span style="font-size: 0.75rem; color: #64748b;"><i class="fas fa-clock"></i> Periodo 2026</span>
+                                </div>
+                                <h3 style="color: #0369a1; font-size: 1.1rem; margin-bottom: 0.4rem;">Cisco Certified CyberOps Associate (200-201 CBROPS)</h3>
+                                <p style="font-size: 0.82rem; color: #64748b; line-height: 1.4; margin-bottom: 1rem;">
+                                    Voucher de descuento formativo para profesionales en ciberseguridad, monitoreo SOC y respuesta ante incidentes.
+                                </p>
+                                <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 0.75rem; margin-bottom: 1rem;">
+                                    <span style="font-size: 0.75rem; color: #64748b; display: block;">Código de Voucher:</span>
+                                    <code style="font-size: 1rem; font-weight: 700; color: #0284c7;">VOUCHER-CYBER-2026-FIE</code>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.8rem; color: #0284c7; font-weight: 600; display: flex; align-items: center; gap: 0.4rem;">
+                                <i class="fas fa-info-circle"></i> Disponible para activación por Coordinación
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================
+                     ESPACIO 4: HISTORIA DE APRENDIZAJE (TIMELINE)
+                     ======================================================== -->
+                <div id="netacad-space-historia" class="netacad-space" style="display: none;">
+                    <div style="max-width: 800px; margin: 0 auto;">
+                        <h3 style="color: #0d3d38; font-size: 1.15rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-history" style="color: #008080;"></i> Cronología de Aprendizaje y Certificaciones
+                        </h3>
+
+                        <div style="border-left: 3px solid #008080; margin-left: 1rem; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1.75rem;">
+                            <!-- Hito 1 -->
+                            <div style="position: relative;">
+                                <div style="position: absolute; left: -2.15rem; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #16a34a; border: 3px solid white; box-shadow: 0 0 0 2px #16a34a;"></div>
+                                <span style="font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase;">07 de Septiembre de 2026</span>
+                                <h4 style="color: #0f172a; font-size: 1rem; margin: 0.2rem 0;">Aprobación: Conceptos básicos de redes (Networking Basics)</h4>
+                                <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.4rem;">
+                                    Culminación del programa oficial con 22 horas pedagógicas acreditadas. Certificado emitido con ID <code>1942f6e2-6e7f-4eee-9ffc-86a430bae197</code> y entregado formalmente el 15/09/2026.
+                                </p>
+                                <span class="badge-tarifa badge-matriculada">Certificado Entregado</span>
+                            </div>
+
+                            <!-- Hito 2 -->
+                            <div style="position: relative;">
+                                <div style="position: absolute; left: -2.15rem; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #0284c7; border: 3px solid white; box-shadow: 0 0 0 2px #0284c7;"></div>
+                                <span style="font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase;">20 de Agosto de 2026</span>
+                                <h4 style="color: #0f172a; font-size: 1rem; margin: 0.2rem 0;">Aprobación: Conceptos Básicos de Protocolos y Servicios</h4>
+                                <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.4rem;">
+                                    Completadas 10 horas de laboratorios de protocolos de capa de aplicación, direccionamiento IPv4 y configuración en routers Cisco.
+                                </p>
+                                <span class="badge-tarifa badge-general">Módulo Aprobado</span>
+                            </div>
+
+                            <!-- Hito 3 -->
+                            <div style="position: relative;">
+                                <div style="position: absolute; left: -2.15rem; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #d97706; border: 3px solid white; box-shadow: 0 0 0 2px #d97706;"></div>
+                                <span style="font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase;">Julio de 2022 (Histórico)</span>
+                                <h4 style="color: #0f172a; font-size: 1rem; margin: 0.2rem 0;">Acreditación: CCNAv7: Introducción a Redes</h4>
+                                <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.4rem;">
+                                    70 horas académicas. Expediente histórico rescatado y custodiado en el Banco Centralizado ESPOCH ante la depuración de NetAcad.
+                                </p>
+                                <span class="badge-tarifa badge-matriculada">Custodiado en Banco</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================
+                     ESPACIO 5: TRANSCRIPCIÓN ACADÉMICA OFICIAL
+                     ======================================================== -->
+                <div id="netacad-space-transcripcion" class="netacad-space" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 style="color: #0d3d38; font-size: 1.15rem; margin-bottom: 0.25rem;">
+                                <i class="fas fa-file-invoice" style="color: #008080;"></i> Sábana Oficial de Notas y Transcripción
+                            </h3>
+                            <p style="font-size: 0.82rem; color: #64748b;">
+                                Registro académico consolidado emitido por la Academia Local Cisco Networking Academy - FIE ESPOCH
+                            </p>
+                        </div>
+                        <a href="docs/CONSTANCIA_APROBACION_CISCO_ESPOCH.pdf" target="_blank" class="btn btn-primary" style="text-decoration: none;">
+                            <i class="fas fa-file-pdf"></i> Descargar Transcripción Oficial (PDF)
+                        </a>
+                    </div>
+
+                    <div class="cisco-kpis" style="margin-bottom: 1.25rem;">
+                        <div class="kpi-card green">
+                            <div>
+                                <div class="kpi-value">95.2 / 100</div>
+                                <div class="kpi-label">Promedio General Ponderado</div>
+                            </div>
+                            <div class="kpi-icon green"><i class="fas fa-graduation-cap"></i></div>
+                        </div>
+                        <div class="kpi-card blue">
+                            <div>
+                                <div class="kpi-value">102 hrs</div>
+                                <div class="kpi-label">Horas Académicas Totales</div>
+                            </div>
+                            <div class="kpi-icon blue"><i class="fas fa-business-time"></i></div>
+                        </div>
+                        <div class="kpi-card">
+                            <div>
+                                <div class="kpi-value">3 / 3</div>
+                                <div class="kpi-label">Cursos Aprobados al 100%</div>
+                            </div>
+                            <div class="kpi-icon red"><i class="fas fa-check-double"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Programa / Curso Cisco</th>
+                                    <th>Periodo</th>
+                                    <th>Horas</th>
+                                    <th>Teoría</th>
+                                    <th>Práctica</th>
+                                    <th>Nota Final</th>
+                                    <th>Estado</th>
+                                    <th>Certificado</th>
+                                    <th>Entrega</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Conceptos básicos de redes (Networking Basics)</strong><br><small style="color:#64748b;">ID: 1942f6e2-6e7f-4eee-9ffc-86a430bae197</small></td>
+                                    <td>2026</td>
+                                    <td><strong>22 hrs</strong></td>
+                                    <td>96.0</td>
+                                    <td>98.0</td>
+                                    <td><strong style="color: #16a34a; font-size: 0.95rem;">97.0 / 100</strong></td>
+                                    <td><span class="badge-tarifa badge-matriculada">APROBADO</span></td>
+                                    <td><span class="badge-tarifa badge-matriculada">EMITIDO</span></td>
+                                    <td><span class="badge-tarifa badge-matriculada"><i class="fas fa-check"></i> ENTREGADO</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Conceptos Básicos de Protocolos y Servicios</strong><br><small style="color:#64748b;">ID: LOG-2026-ANTHONY-02</small></td>
+                                    <td>2026</td>
+                                    <td><strong>10 hrs</strong></td>
+                                    <td>92.0</td>
+                                    <td>95.0</td>
+                                    <td><strong style="color: #16a34a; font-size: 0.95rem;">93.5 / 100</strong></td>
+                                    <td><span class="badge-tarifa badge-matriculada">APROBADO</span></td>
+                                    <td><span class="badge-tarifa badge-matriculada">EMITIDO</span></td>
+                                    <td><span class="badge-tarifa badge-matriculada"><i class="fas fa-check"></i> ENTREGADO</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CCNAv7: Introducción a Redes</strong><br><small style="color:#64748b;">ID: NETACAD-2022-CCNA1-042</small></td>
+                                    <td>2022</td>
+                                    <td><strong>70 hrs</strong></td>
+                                    <td>94.0</td>
+                                    <td>96.0</td>
+                                    <td><strong style="color: #16a34a; font-size: 0.95rem;">95.0 / 100</strong></td>
+                                    <td><span class="badge-tarifa badge-matriculada">APROBADO</span></td>
+                                    <td><span class="badge-tarifa badge-matriculada">EMITIDO</span></td>
+                                    <td><span class="badge-tarifa badge-matriculada"><i class="fas fa-check"></i> ENTREGADO</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
@@ -2263,7 +2514,7 @@
 
         // Datos de respaldo idénticos a la base MySQL (por si el backend está iniciando)
         var fallbackPrematriculas = [
-            { id: 1, estudiante_nombre: "Anthony Gabriel Abad Abad", estudiante_cedula: "0604889240", estudiante_correo: "anthony.abad@espoch.edu.ec", curso_nombre: "CCNA 1: Introduction to Networks", paralelo: "A", tarifa_aplicada: "institucional", costo_total: 80.00, total_pagado_verificado: 80.00, saldo_pendiente: 0.00, estado: "matriculada", comprobante: "DEP-060488-80" },
+            { id: 1, estudiante_nombre: "Anthony Paul Abad Romero", estudiante_cedula: "0604889240", estudiante_correo: "anthony.abad@espoch.edu.ec", curso_nombre: "CCNA 1: Introduction to Networks", paralelo: "A", tarifa_aplicada: "institucional", costo_total: 80.00, total_pagado_verificado: 80.00, saldo_pendiente: 0.00, estado: "matriculada", comprobante: "DEP-060488-80" },
             { id: 2, estudiante_nombre: "Carlos Antonio Alvaro Torres", estudiante_cedula: "1709998877", estudiante_correo: "carlos.externo@gmail.com", curso_nombre: "CCNA 1: Introduction to Networks", paralelo: "A", tarifa_aplicada: "general", costo_total: 120.00, total_pagado_verificado: 0.00, saldo_pendiente: 120.00, estado: "anulada", comprobante: "ANU-170999" },
             { id: 3, estudiante_nombre: "Bryan Paul Caguana Lalaleo", estudiante_cedula: "0602899684", estudiante_correo: "bryan.caguana@espoch.edu.ec", curso_nombre: "CCNA 2: Switching, Routing & Wireless", paralelo: "B", tarifa_aplicada: "institucional", costo_total: 80.00, total_pagado_verificado: 20.00, saldo_pendiente: 60.00, estado: "reservada", comprobante: "TRF-060289-20" },
             { id: 4, estudiante_nombre: "Martín Ronquillo", estudiante_cedula: "0605123456", estudiante_correo: "martin.ronquillo@espoch.edu.ec", curso_nombre: "CCNA 3: Enterprise Networking & Security", paralelo: "A", tarifa_aplicada: "institucional", costo_total: 80.00, total_pagado_verificado: 25.00, saldo_pendiente: 55.00, estado: "reservada", comprobante: "DEP-060512-25" },
@@ -2525,7 +2776,7 @@
             {
                 id: 1,
                 codigo_emision: "1942f6e2-6e7f-4eee-9ffc-86a430bae197",
-                estudiante_nombres: "Anthony Gabriel Abad Abad",
+                estudiante_nombres: "Anthony Paul Abad Romero",
                 estudiante_cedula: "0604889240",
                 estudiante_correo: "anthony.abad@espoch.edu.ec",
                 curso_nombre: "Conceptos básicos de redes",
@@ -2543,7 +2794,7 @@
             {
                 id: 2,
                 codigo_emision: "INS-2026-ANTHONY-01",
-                estudiante_nombres: "Anthony Gabriel Abad Abad",
+                estudiante_nombres: "Anthony Paul Abad Romero",
                 estudiante_cedula: "0604889240",
                 estudiante_correo: "anthony.abad@espoch.edu.ec",
                 curso_nombre: "Conceptos básicos de redes",
@@ -2561,7 +2812,7 @@
             {
                 id: 3,
                 codigo_emision: "LOG-2026-ANTHONY-02",
-                estudiante_nombres: "Anthony Gabriel Abad Abad",
+                estudiante_nombres: "Anthony Paul Abad Romero",
                 estudiante_cedula: "0604889240",
                 estudiante_correo: "anthony.abad@espoch.edu.ec",
                 curso_nombre: "Conceptos Básicos de Protocolos y Servicios",
@@ -2811,7 +3062,36 @@
         // ============================================
         // VISTA PERFIL ESTUDIANTE (NETACAD - IMAGEN 2)
         // ============================================
+        
+        // ============================================
+        // CONMUTADOR DE ESPACIOS VISTA ESTUDIANTE (NETACAD)
+        // ============================================
+        document.querySelectorAll('.netacad-tab-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var space = btn.dataset.space;
+                if (!space) return;
+
+                // Actualizar botón activo
+                document.querySelectorAll('.netacad-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+
+                // Ocultar todos los espacios y mostrar el seleccionado
+                document.querySelectorAll('.netacad-space').forEach(function(sp) { sp.style.display = 'none'; });
+                var targetSpace = document.getElementById('netacad-space-' + space);
+                if (targetSpace) {
+                    targetSpace.style.display = 'block';
+                }
+            });
+        });
+
         function cargarPerfilEstudiante(cedula) {
+            if (document.getElementById('netacad-nombre-estudiante')) {
+                document.getElementById('netacad-nombre-estudiante').textContent = 'Anthony Paul Abad Romero';
+            }
+            if (document.getElementById('netacad-cedula-estudiante')) {
+                document.getElementById('netacad-cedula-estudiante').textContent = '0604889240';
+            }
+
             var certs = bancoCertificadosData.filter(function(c) {
                 return c.estudiante_cedula === cedula || c.estudiante_nombres.toLowerCase().includes('anthony');
             });
@@ -2881,7 +3161,7 @@
             document.getElementById('modal-cert-fecha').textContent = cert.fecha_emision;
             document.getElementById('modal-cert-id').textContent = 'Cert ID: ' + cert.codigo_emision;
 
-            document.getElementById('modal-side-nombre').textContent = cert.estudiante_nombres.split(' ').slice(0, 2).join(' ');
+            document.getElementById('modal-side-nombre').textContent = cert.estudiante_nombres;
             document.getElementById('modal-side-fecha').textContent = cert.fecha_emision;
             document.getElementById('modal-side-horas').textContent = cert.horas_academicas;
             document.getElementById('modal-side-obtuvo').textContent = cert.obtuvo_certificado ? 'SÍ (Aprobado)' : 'NO';
@@ -2997,7 +3277,7 @@
                             <span class="badge-tarifa badge-matriculada">Oficial ESPOCH</span>
                         </div>
                         <p style="font-size: 0.85rem; color: #64748b; margin-top: 1rem;">Este certificado se otorga a</p>
-                        <h2 style="color: #004d40; font-size: 1.6rem; margin: 0.4rem 0 0.8rem; font-weight: 800;" id="modal-cert-estudiante">Anthony Gabriel Abad Abad</h2>
+                        <h2 style="color: #004d40; font-size: 1.6rem; margin: 0.4rem 0 0.8rem; font-weight: 800;" id="modal-cert-estudiante">Anthony Paul Abad Romero</h2>
                         <p style="font-size: 0.85rem; color: #64748b;">por completar con éxito</p>
                         <h3 style="color: #0284c7; font-size: 1.3rem; margin: 0.4rem 0; font-weight: 700;" id="modal-cert-curso">Conceptos básicos de redes</h3>
                         <p style="font-size: 0.75rem; color: #94a3b8; max-width: 320px; margin: 0.5rem auto;">
@@ -3026,7 +3306,7 @@
                         <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.8rem; border-bottom: 1px solid #f1f5f9; margin-bottom: 0.8rem;">
                             <div>
                                 <span style="font-size: 0.75rem; color: #64748b; display: block;">Completado por:</span>
-                                <strong style="font-size: 0.95rem; color: #0f172a;" id="modal-side-nombre">Anthony Abad</strong>
+                                <strong style="font-size: 0.95rem; color: #0f172a;" id="modal-side-nombre">Anthony Paul Abad Romero</strong>
                             </div>
                             <div style="text-align: right;">
                                 <span style="font-size: 0.75rem; color: #64748b; display: block;">Fecha de emisión:</span>
@@ -3113,7 +3393,7 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label>Nombres Completos del Estudiante *</label>
-                        <input type="text" id="cert-nuevo-nombres" placeholder="Ej: Anthony Gabriel Abad Abad" required>
+                        <input type="text" id="cert-nuevo-nombres" placeholder="Ej: Anthony Paul Abad Romero" required>
                     </div>
                     <div class="form-group">
                         <label>Cédula de Identidad *</label>

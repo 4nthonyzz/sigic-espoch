@@ -9,7 +9,7 @@ import os
 import fitz  # PyMuPDF
 
 def generar_constancia_pdf(
-    estudiante="Anthony Gabriel Abad Abad",
+    estudiante="Anthony Paul Abad Romero",
     cedula="0604889240",
     correo="anthony.abad@espoch.edu.ec",
     curso="Conceptos básicos de redes",

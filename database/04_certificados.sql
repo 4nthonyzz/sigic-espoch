@@ -43,11 +43,11 @@ INSERT INTO certificados
 (codigo_emision, estudiante_nombres, estudiante_cedula, estudiante_correo, curso_nombre, periodo, horas_academicas, skills, fecha_emision, obtuvo_certificado, entregado, fecha_entrega, entregado_por, tipo_documento, observacion)
 VALUES
 -- Caso real del estudiante Anthony Abad (como en el ejemplo de NetAcad proporcionado)
-('1942f6e2-6e7f-4eee-9ffc-86a430bae197', 'Anthony Gabriel Abad Abad', '0604889240', 'anthony.abad@espoch.edu.ec', 'Conceptos básicos de redes', '2026', 22, 'Protocols Standards, Application Layer Services, Network Media, Wireless Access, Network Types, IPv4 Addresses', '2026-09-07', TRUE, TRUE, '2026-09-15', 'Ing. Marco Vinicio Ramos', 'certificado', 'Certificado oficial descargado y validado de NetAcad'),
+('1942f6e2-6e7f-4eee-9ffc-86a430bae197', 'Anthony Paul Abad Romero', '0604889240', 'anthony.abad@espoch.edu.ec', 'Conceptos básicos de redes', '2026', 22, 'Protocols Standards, Application Layer Services, Network Media, Wireless Access, Network Types, IPv4 Addresses', '2026-09-07', TRUE, TRUE, '2026-09-15', 'Ing. Marco Vinicio Ramos', 'certificado', 'Certificado oficial descargado y validado de NetAcad'),
 
-('INS-2026-ANTHONY-01', 'Anthony Gabriel Abad Abad', '0604889240', 'anthony.abad@espoch.edu.ec', 'Conceptos básicos de redes', '2026', 22, 'Insignia Digital Cisco Credly Verificada', '2026-09-07', TRUE, TRUE, '2026-09-15', 'Ing. Marco Vinicio Ramos', 'insignia', 'Insignia digital emitida en Credly'),
+('INS-2026-ANTHONY-01', 'Anthony Paul Abad Romero', '0604889240', 'anthony.abad@espoch.edu.ec', 'Conceptos básicos de redes', '2026', 22, 'Insignia Digital Cisco Credly Verificada', '2026-09-07', TRUE, TRUE, '2026-09-15', 'Ing. Marco Vinicio Ramos', 'insignia', 'Insignia digital emitida en Credly'),
 
-('LOG-2026-ANTHONY-02', 'Anthony Gabriel Abad Abad', '0604889240', 'anthony.abad@espoch.edu.ec', 'Conceptos Básicos de Protocolos y Servicios', '2026', 10, 'OSI Model, TCP/IP, DNS, DHCP, HTTP', '2026-08-20', TRUE, TRUE, '2026-08-25', 'Ing. Marco Vinicio Ramos', 'logro', 'Aprobación de módulo práctico de protocolos'),
+('LOG-2026-ANTHONY-02', 'Anthony Paul Abad Romero', '0604889240', 'anthony.abad@espoch.edu.ec', 'Conceptos Básicos de Protocolos y Servicios', '2026', 10, 'OSI Model, TCP/IP, DNS, DHCP, HTTP', '2026-08-20', TRUE, TRUE, '2026-08-25', 'Ing. Marco Vinicio Ramos', 'logro', 'Aprobación de módulo práctico de protocolos'),
 
 -- Certificados de años anteriores purgados de Cisco NetAcad (2021 - 2023)
 ('NETACAD-2022-CCNA1-042', 'Carlos Antonio Alvaro Torres', '1709998877', 'carlos.alvaro@gmail.com', 'CCNAv7: Introducción a Redes', '2022', 70, 'Ethernet Switching, IPv4/IPv6 Addressing, Subnetting, Router Configuration', '2022-07-28', TRUE, TRUE, '2022-08-05', 'Ing. Marco Vinicio Ramos', 'certificado', 'Histórico rescatado del banco local de certificados 2022'),

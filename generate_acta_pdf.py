@@ -60,7 +60,7 @@ def generate_pdf_acta():
     page.insert_text((485, y_table + 12), "Estado", fontsize=8, fontname="helv", color=(1,1,1))
 
     students = [
-        ("1", "0604889240", "Anthony Gabriel Abad Abad", "anthony.abad@espoch.edu.ec", "Institucional ($80)", "MATRICULADA"),
+        ("1", "0604889240", "Anthony Paul Abad Romero", "anthony.abad@espoch.edu.ec", "Institucional ($80)", "MATRICULADA"),
         ("2", "0605123456", "Martín Ronquillo", "martin.ronquillo@espoch.edu.ec", "Institucional ($80)", "MATRICULADA"),
         ("3", "0609988771", "Carlos David Mendoza Guano", "carlos.mendoza@espoch.edu.ec", "Institucional ($80)", "MATRICULADA"),
         ("4", "1709988772", "Estudiante Externo Profesional", "profesional.externo@gmail.com", "General ($120)", "MATRICULADA"),

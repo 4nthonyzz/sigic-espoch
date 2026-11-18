@@ -151,7 +151,7 @@ def build_acta_apertura():
     tbl_est = doc.add_table(rows=1, cols=6)
     est_headers = ["No", "Cédula", "Nombres del Estudiante", "Correo Institucional", "Tarifa", "Estado"]
     est_data = [
-        ["1", "0604889240", "Anthony Gabriel Abad Abad", "anthony.abad@espoch.edu.ec", "Institucional ($80)", "MATRICULADA"],
+        ["1", "0604889240", "Anthony Paul Abad Romero", "anthony.abad@espoch.edu.ec", "Institucional ($80)", "MATRICULADA"],
         ["2", "0605123456", "Martín Ronquillo", "martin.ronquillo@espoch.edu.ec", "Institucional ($80)", "MATRICULADA"],
         ["3", "0609988771", "Carlos David Mendoza Guano", "carlos.mendoza@espoch.edu.ec", "Institucional ($80)", "MATRICULADA"],
         ["4", "1709988772", "Estudiante Externo Profesional", "profesional.externo@gmail.com", "General ($120)", "MATRICULADA"],
