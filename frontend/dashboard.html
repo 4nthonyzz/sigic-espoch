@@ -201,33 +201,171 @@
             color: #CC0000;
         }
 
+        /* ========================================================
+           CONTENEDOR PRINCIPAL Y PROTECCIÓN ANTI-DESBORDAMIENTO
+           ======================================================== */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            width: 100%;
+            max-width: 100vw;
+            min-height: 100vh;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        .main-content {
+            flex: 1 1 auto;
+            margin-left: 280px;
+            min-width: 0 !important;
+            max-width: calc(100vw - 280px) !important;
+            width: calc(100vw - 280px);
+            box-sizing: border-box;
+            background: #f0f2f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .module {
+            display: none;
+            padding: 1.5rem 2rem;
+            max-width: 100%;
+            width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .module.active {
+            display: block;
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .module-header > div:first-child {
+            flex: 1 1 320px;
+            min-width: 260px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* Tabla responsiva y Scrollbar horizontal suave */
         .table-container {
-            overflow-x: auto;
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+            box-sizing: border-box;
+        }
+
+        .table-container::-webkit-scrollbar {
+            height: 7px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
         }
 
         .data-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.85rem;
+            min-width: 860px;
         }
 
         .data-table th {
-            background: #f8f9fa;
-            padding: 0.75rem 0.5rem;
+            background: #f8fafc;
+            padding: 0.75rem 0.6rem;
             text-align: left;
-            font-weight: 600;
-            color: #495057;
+            font-weight: 700;
+            color: #334155;
             border-bottom: 2px solid #dee2e6;
             white-space: nowrap;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
         }
 
         .data-table td {
-            padding: 0.6rem 0.5rem;
+            padding: 0.65rem 0.6rem;
             border-bottom: 1px solid #e9ecef;
+            vertical-align: middle;
         }
 
         .data-table tr:hover {
-            background: #f8f9fa;
+            background: #f8fafc;
+        }
+
+        .code-netacad-id {
+            font-family: monospace;
+            font-size: 0.75rem;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            max-width: 130px;
+            display: inline-block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            vertical-align: middle;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-table-action {
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 2px;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 80px;
+                max-width: calc(100vw - 80px) !important;
+                width: calc(100vw - 80px);
+            }
         }
 
         .action-buttons {
@@ -1321,15 +1459,15 @@
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th>Código Emisión (NetAcad ID)</th>
-                                <th>Estudiante / Cédula</th>
-                                <th>Curso / Capacitación</th>
-                                <th>Año</th>
-                                <th>Horas</th>
-                                <th>¿Obtuvo Certificado?</th>
-                                <th>¿Fue Entregado?</th>
-                                <th>Fecha Entrega / Responsable</th>
-                                <th style="text-align: center;">Acciones</th>
+                                <th style="min-width: 130px;">Código Emisión</th>
+                                <th style="min-width: 170px;">Estudiante / Cédula</th>
+                                <th style="min-width: 190px;">Curso Cisco</th>
+                                <th style="text-align: center; min-width: 60px;">Año</th>
+                                <th style="text-align: center; min-width: 60px;">Horas</th>
+                                <th style="text-align: center; min-width: 75px;">¿Obtuvo?</th>
+                                <th style="text-align: center; min-width: 90px;">¿Entregado?</th>
+                                <th style="min-width: 150px;">Entrega / Custodio</th>
+                                <th style="text-align: center; min-width: 110px;">Acciones</th>
                             </tr>
                         </thead>
                         <tbody id="banco-certificados-body">
@@ -2963,34 +3101,34 @@
             for (var i = 0; i < data.length; i++) {
                 var c = data[i];
                 var badgeObtuvo = c.obtuvo_certificado
-                    ? '<span class="badge-tarifa badge-matriculada"><i class="fas fa-check"></i> SÍ (Aprobado)</span>'
-                    : '<span class="badge-tarifa badge-anulada"><i class="fas fa-times"></i> NO</span>';
+                    ? '<span class="badge-tarifa badge-matriculada" style="font-size:0.7rem;"><i class="fas fa-check"></i> SÍ</span>'
+                    : '<span class="badge-tarifa badge-anulada" style="font-size:0.7rem;"><i class="fas fa-times"></i> NO</span>';
 
                 var badgeEntregado = c.entregado
-                    ? '<span class="badge-tarifa badge-matriculada"><i class="fas fa-hand-holding"></i> ENTREGADO</span>'
-                    : '<span class="badge-tarifa badge-reservada"><i class="fas fa-clock"></i> PENDIENTE</span>';
+                    ? '<span class="badge-tarifa badge-matriculada" style="font-size:0.7rem;"><i class="fas fa-check-double"></i> ENTREGADO</span>'
+                    : '<span class="badge-tarifa badge-reservada" style="font-size:0.7rem;"><i class="fas fa-clock"></i> PENDIENTE</span>';
 
                 var entregaInfo = c.entregado
-                    ? '<strong>' + (c.fecha_entrega ? c.fecha_entrega.split('T')[0] : 'Registrado') + '</strong><br><small style="color:#64748b;">' + (c.entregado_por || 'Coordinación') + '</small>'
-                    : '<span style="color:#d97706; font-size:0.8rem; font-style:italic;">Pendiente de retiro</span>';
+                    ? '<strong style="font-size:0.8rem; color:#1e293b;">' + (c.fecha_entrega ? c.fecha_entrega.split('T')[0] : 'Registrado') + '</strong><br><small style="color:#64748b; font-size:0.72rem;">' + (c.entregado_por || 'Coordinación') + '</small>'
+                    : '<span style="color:#d97706; font-size:0.75rem; font-style:italic;"><i class="fas fa-hourglass-half"></i> Pendiente retiro</span>';
 
                 var btnEntregaAccion = c.entregado
-                    ? '<button class="btn-warning" onclick="alternarEntregaCertificado(' + c.id + ', false)" title="Marcar como pendiente"><i class="fas fa-undo"></i></button>'
-                    : '<button class="btn-success" onclick="alternarEntregaCertificado(' + c.id + ', true)" title="Marcar como entregado"><i class="fas fa-check"></i> Entregar</button>';
+                    ? '<button class="btn-table-action" style="background:#fef3c7; color:#d97706;" onclick="alternarEntregaCertificado(' + c.id + ', false)" title="Marcar como pendiente de entrega"><i class="fas fa-undo"></i></button>'
+                    : '<button class="btn-table-action" style="background:#dcfce7; color:#15803d;" onclick="alternarEntregaCertificado(' + c.id + ', true)" title="Marcar como entregado al estudiante"><i class="fas fa-check"></i></button>';
 
                 html += '<tr>' +
-                    '<td><code>' + c.codigo_emision + '</code></td>' +
-                    '<td><strong>' + c.estudiante_nombres + '</strong><br><small style="color:#64748b;">C.I: ' + c.estudiante_cedula + '</small></td>' +
-                    '<td><strong>' + c.curso_nombre + '</strong><br><small class="badge-tarifa" style="background:#f1f5f9; color:#475569;">' + (c.tipo_documento || 'certificado').toUpperCase() + '</small></td>' +
-                    '<td><span class="badge-tarifa badge-general">' + c.periodo + '</span></td>' +
-                    '<td><strong>' + c.horas_academicas + ' hrs</strong></td>' +
-                    '<td>' + badgeObtuvo + '</td>' +
-                    '<td>' + badgeEntregado + '</td>' +
+                    '<td><span class="code-netacad-id" title="' + c.codigo_emision + '">' + c.codigo_emision + '</span></td>' +
+                    '<td><strong style="color:#0f172a; font-size:0.85rem;">' + c.estudiante_nombres + '</strong><br><small style="color:#64748b;"><i class="fas fa-id-card"></i> ' + c.estudiante_cedula + '</small></td>' +
+                    '<td><span style="font-weight:600; color:#0f172a; display:block; max-width:200px; line-height:1.25; font-size:0.85rem;">' + c.curso_nombre + '</span><small class="badge-tarifa" style="background:#f1f5f9; color:#475569; font-size:0.65rem; margin-top:2px;">' + (c.tipo_documento || 'certificado').toUpperCase() + '</small></td>' +
+                    '<td style="text-align: center;"><span class="badge-tarifa badge-general" style="font-size:0.7rem;">' + c.periodo + '</span></td>' +
+                    '<td style="text-align: center;"><strong>' + c.horas_academicas + 'h</strong></td>' +
+                    '<td style="text-align: center;">' + badgeObtuvo + '</td>' +
+                    '<td style="text-align: center;">' + badgeEntregado + '</td>' +
                     '<td>' + entregaInfo + '</td>' +
                     '<td style="text-align: center; white-space: nowrap;">' +
                         btnEntregaAccion + ' ' +
-                        '<button class="btn-info" onclick="abrirVisorCertificado(' + c.id + ')" title="Ver Certificado estilo NetAcad"><i class="fas fa-eye"></i></button> ' +
-                        '<a href="docs/CONSTANCIA_APROBACION_CISCO_ESPOCH.pdf" target="_blank" class="btn btn-outline" style="padding:0.4rem 0.6rem;" title="Descargar Constancia Oficial PDF"><i class="fas fa-file-pdf"></i></a>' +
+                        '<button class="btn-table-action" style="background:#e0f2fe; color:#0284c7;" onclick="abrirVisorCertificado(' + c.id + ')" title="Ver Certificado estilo NetAcad"><i class="fas fa-eye"></i></button> ' +
+                        '<a href="docs/CONSTANCIA_APROBACION_CISCO_ESPOCH.pdf" target="_blank" class="btn-table-action" style="background:#fee2e2; color:#b91c1c;" title="Descargar Constancia Oficial PDF"><i class="fas fa-file-pdf"></i></a>' +
                     '</td>' +
                     '</tr>';
             }
