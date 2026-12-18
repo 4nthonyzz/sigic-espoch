@@ -2902,8 +2902,70 @@
             }
         };
 
-        window.descargarNominaCsv = function(ofertaId) {
-            window.open(API_BASE_URL + '/admin/ofertas/' + ofertaId + '/reporte-csv', '_blank');
+        function descargarArchivoLocal(contenido, nombreArchivo, mimeType) {
+            var blob = (contenido instanceof Blob) ? contenido : new Blob([contenido], { type: mimeType || 'text/csv;charset=utf-8;' });
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = nombreArchivo;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+        }
+
+        function escaparCsvCelda(valor) {
+            var texto = String(valor === null || valor === undefined ? '' : valor).replace(/"/g, '""');
+            return '"' + texto + '"';
+        }
+
+        window.descargarNominaCsv = async function(ofertaId) {
+            var fileName = 'Nomina_Oficial_Cisco_ESPOCH_Paralelo_' + (ofertaId || 1) + '.csv';
+            try {
+                const token = await getAdminToken();
+                if (token) {
+                    const res = await fetch(API_BASE_URL + '/admin/ofertas/' + ofertaId + '/reporte-csv', {
+                        headers: { 'Authorization': 'Bearer ' + token }
+                    });
+                    if (res.ok) {
+                        const blob = await res.blob();
+                        descargarArchivoLocal(blob, fileName, 'text/csv;charset=utf-8;');
+                        Alert.toast('success', 'Nómina oficial descargada desde el servidor.');
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('Backend no disponible para descarga directa, generando CSV local:', err);
+            }
+
+            // Respaldo automático en navegador si Node.js no está iniciado (solo XAMPP o modo local)
+            var datos = (ciscoPrematriculasData && ciscoPrematriculasData.length > 0) ? ciscoPrematriculasData : fallbackPrematriculas;
+            var BOM = '\uFEFF';
+            var csv = BOM;
+            csv += 'ESCUELA SUPERIOR POLITÉCNICA DE CHIMBORAZO\r\n';
+            csv += 'FACULTAD DE INFORMÁTICA Y ELECTRÓNICA - ACADEMIA CISCO\r\n';
+            csv += 'NÓMINA OFICIAL DE ESTUDIANTES PRE-MATRICULADOS Y MATRICULADOS\r\n';
+            csv += 'FECHA DE EMISIÓN: ' + new Date().toLocaleDateString('es-EC') + ' | TOTAL REGISTROS: ' + datos.length + '\r\n\r\n';
+            csv += 'No,Cédula,Nombres y Apellidos,Correo Electrónico,Curso,Paralelo,Tarifa,Costo Total ($),Total Pagado ($),Saldo Pendiente ($),Estado Matrícula\r\n';
+
+            datos.forEach(function(ins, idx) {
+                csv += [
+                    idx + 1,
+                    escaparCsvCelda(ins.estudiante_cedula || 'N/A'),
+                    escaparCsvCelda(ins.estudiante_nombre || ''),
+                    escaparCsvCelda(ins.estudiante_correo || ''),
+                    escaparCsvCelda(ins.curso_nombre || 'CCNA'),
+                    escaparCsvCelda(ins.paralelo || 'A'),
+                    escaparCsvCelda((ins.tarifa_aplicada || 'general').toUpperCase()),
+                    (parseFloat(ins.costo_total) || 0).toFixed(2),
+                    (parseFloat(ins.total_pagado_verificado) || 0).toFixed(2),
+                    (parseFloat(ins.saldo_pendiente) || 0).toFixed(2),
+                    escaparCsvCelda((ins.estado || '').toUpperCase())
+                ].join(',') + '\r\n';
+            });
+
+            descargarArchivoLocal(csv, fileName, 'text/csv;charset=utf-8;');
+            Alert.toast('success', 'Nómina Excel (CSV) generada y descargada.');
         };
 
         
@@ -3382,8 +3444,49 @@
             Alert.toast('success', 'Certificado registrado exitosamente en el Banco Histórico.');
         };
 
-        window.descargarBancoCsv = function() {
-            window.open(API_BASE_URL + '/certificados/exportar-csv', '_blank');
+        window.descargarBancoCsv = async function() {
+            var fileName = 'BANCO_CERTIFICADOS_CISCO_ESPOCH_' + Date.now() + '.csv';
+            try {
+                const res = await fetch(API_BASE_URL + '/certificados/exportar-csv');
+                if (res.ok) {
+                    const blob = await res.blob();
+                    descargarArchivoLocal(blob, fileName, 'text/csv;charset=utf-8;');
+                    Alert.toast('success', 'Banco histórico descargado desde el servidor.');
+                    return;
+                }
+            } catch (err) {
+                console.warn('Backend no disponible para exportar certificados, generando CSV local:', err);
+            }
+
+            var datos = bancoCertificadosData || [];
+            var BOM = '\uFEFF';
+            var csv = BOM;
+            csv += 'ESCUELA SUPERIOR POLITÉCNICA DE CHIMBORAZO\r\n';
+            csv += 'FACULTAD DE INFORMÁTICA Y ELECTRÓNICA - ACADEMIA CISCO\r\n';
+            csv += 'BANCO HISTÓRICO DE CERTIFICADOS Y AUDITORÍA DE ENTREGAS\r\n';
+            csv += 'FECHA DE GENERACIÓN: ' + new Date().toLocaleDateString('es-EC') + ' | TOTAL REGISTROS: ' + datos.length + '\r\n\r\n';
+            csv += 'No,Código Emisión,Cédula,Estudiante,Curso,Periodo,Horas,Obtuvo Certificado,Entregado,Fecha Entrega,Entregado Por,Tipo Documento,Observaciones\r\n';
+
+            datos.forEach(function(c, index) {
+                csv += [
+                    index + 1,
+                    escaparCsvCelda(c.codigo_emision),
+                    escaparCsvCelda(c.estudiante_cedula),
+                    escaparCsvCelda(c.estudiante_nombres),
+                    escaparCsvCelda(c.curso_nombre),
+                    escaparCsvCelda(c.periodo),
+                    c.horas_academicas || 0,
+                    c.obtuvo_certificado ? 'SÍ' : 'NO',
+                    c.entregado ? 'SÍ' : 'NO',
+                    c.fecha_entrega ? String(c.fecha_entrega).split('T')[0] : 'N/A',
+                    escaparCsvCelda(c.entregado_por || 'N/A'),
+                    escaparCsvCelda((c.tipo_documento || 'certificado').toUpperCase()),
+                    escaparCsvCelda(c.observacion || '')
+                ].join(',') + '\r\n';
+            });
+
+            descargarArchivoLocal(csv, fileName, 'text/csv;charset=utf-8;');
+            Alert.toast('success', 'Banco de certificados (CSV) generado y descargado.');
         };
 
         // INICIALIZAR
