@@ -177,10 +177,15 @@ body {
 
 /* Main Content */
 .main-content {
-    flex: 1;
+    flex: 1 1 auto;
     margin-left: var(--sidebar-width);
+    min-width: 0 !important;
+    max-width: calc(100vw - var(--sidebar-width)) !important;
+    width: calc(100vw - var(--sidebar-width));
     background: var(--gray-100);
     min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 
 /* Top Header */
@@ -565,9 +570,13 @@ canvas {
 
 /* Data Table */
 .table-container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     background: white;
     border-radius: var(--border-radius);
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     box-shadow: var(--shadow-md);
 }
 
@@ -1138,10 +1147,15 @@ body {
    MAIN CONTENT
    ============================================ */
 .main-content {
-    flex: 1;
+    flex: 1 1 auto;
     margin-left: 280px;
+    min-width: 0 !important;
+    max-width: calc(100vw - 280px) !important;
+    width: calc(100vw - 280px);
     background: #f0f2f5;
     min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 
 /* ============================================

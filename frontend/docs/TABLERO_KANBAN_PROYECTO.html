@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGIC-ESPOCH - Tablero Kanban Final (100% Concluido - Fases 1 a 6)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .badge-done { background-color: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .badge-progress { background-color: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge-pending { background-color: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+    .badge-tech { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
+    .badge-security { background-color: #fce7f3; color: #be185d; border: 1px solid #fbcfe8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans min-h-screen flex flex-col">
+
+  <!-- TOP HEADER INSTITUCIONAL -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-red-600 text-white flex items-center justify-center font-bold text-xl shadow-md">
+          E
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">ESPOCH • FIE</span>
+            <span class="text-xs font-semibold text-slate-500">Academia CISCO</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">SIGIC-ESPOCH • Módulo de Prematrícula y Control Cisco (100% Concluido)</h1>
+        </div>
+      </div>
+
+      <!-- Action Tabs -->
+      <div class="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs font-medium">
+        <button id="btnTabKanban" onclick="switchView('kanban')" class="px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm font-semibold transition">
+          📊 Tablero 6 Fases (100%)
+        </button>
+        <button id="btnTabGuion" onclick="switchView('guion')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">
+          🎯 Guión de Entrega y Cierre
+        </button>
+        <button id="btnTabPruebas" onclick="switchView('pruebas')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">
+          🧪 Evidencias QA (13/13)
+        </button>
+      </div>
+
+      <!-- Practicantes Info -->
+      <div class="text-right hidden md:block">
+        <p class="text-xs text-slate-500">Practicantes: <span class="font-semibold text-slate-800">A. Abad & M. Ronquillo</span></p>
+        <p class="text-xs text-slate-500">Tutor: <span class="font-semibold text-slate-800">Ing. Vinicio Ramos V.</span></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- METRIC SUMMARY BAR -->
+  <div class="bg-white border-b border-slate-200 py-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
+        
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">
+            100%
+          </div>
+          <div>
+            <div class="text-[11px] uppercase font-bold text-slate-400">Progreso Global</div>
+            <div class="text-sm font-bold text-emerald-700">6 de 6 Fases</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">
+            13/13
+          </div>
+          <div>
+            <div class="text-[11px] uppercase font-bold text-slate-400">Pruebas QA</div>
+            <div class="text-sm font-bold text-emerald-600">100% Exitosas</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-sm">
+            7
+          </div>
+          <div>
+            <div class="text-[11px] uppercase font-bold text-slate-400">Tablas MySQL</div>
+            <div class="text-sm font-bold text-slate-800">03_prematricula</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm">
+            16
+          </div>
+          <div>
+            <div class="text-[11px] uppercase font-bold text-slate-400">Endpoints REST</div>
+            <div class="text-sm font-bold text-slate-800">Auth/Admin/Reportes</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 col-span-2 sm:col-span-4 lg:col-span-1 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] uppercase font-bold text-slate-400">Repositorio GitHub</div>
+            <div class="text-xs font-mono font-semibold text-slate-700 truncate max-w-[140px]" title="4nthonyzz/sigic-espoch">
+              sigic-espoch.git
+            </div>
+          </div>
+          <span class="text-[11px] bg-emerald-100 text-emerald-700 border border-emerald-300 px-2 py-0.5 rounded font-bold">100% OK</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: TABLERO KANBAN (6 FASES 100%) -->
+    <!-- ========================================== -->
+    <section id="viewKanban" class="space-y-4">
+      
+      <!-- Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Filtrar:</span>
+          <button onclick="filterCards('all')" class="filter-btn active px-2.5 py-1 text-xs font-semibold rounded-md bg-red-600 text-white transition">Todas (Fases 1 a 6)</button>
+          <button onclick="filterCards('medio')" class="filter-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Medio Ciclo (Fases 1-3)</button>
+          <button onclick="filterCards('final')" class="filter-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Fin de Ciclo (Fases 4-6)</button>
+        </div>
+        <div class="text-xs text-slate-500">
+          💡 <em>Haz clic en cualquier tarjeta para ver código, reglas de negocio y evidencias de verificación</em>
+        </div>
+      </div>
+
+      <!-- KANBAN COLUMNS (3 COLUMNS ORGANIZED) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
+
+        <!-- COLUMN 1: MEDIO CICLO (FASES 1, 2, 3) -->
+        <div class="bg-slate-100/80 rounded-2xl p-4 border border-slate-200 flex flex-col gap-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <h2 class="font-bold text-sm text-slate-800">1. ARQUITECTURA & BASE (Fases 1-3)</h2>
+            </div>
+            <span class="badge-done text-xs font-bold px-2 py-0.5 rounded-full">100% Hecho</span>
+          </div>
+
+          <!-- Card Fase 1 -->
+          <div class="kanban-card card-medio bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer" onclick="openModal('fase1')">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="badge-security text-[11px] font-bold px-2 py-0.5 rounded uppercase">Fase 1 • Seguridad</span>
+              <span class="text-[11px] text-emerald-600 font-bold flex items-center gap-1">✓ Completada</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Arquitectura DB Aislada & Auth JWT</h3>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+              Creación de 7 tablas en <code class="bg-slate-100 px-1 py-0.5 rounded text-red-600">03_prematricula.sql</code> sin alterar inventario previo. Login y registro con JWT y bcryptjs.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">03_prematricula.sql</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">auth.js</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">bcryptjs</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <span>Tarifas: $80 Politécnico vs $120 General</span>
+              <span class="text-red-600 font-semibold text-[11px]">Ver detalle →</span>
+            </div>
+          </div>
+
+          <!-- Card Fase 2 -->
+          <div class="kanban-card card-medio bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer" onclick="openModal('fase2')">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="badge-tech text-[11px] font-bold px-2 py-0.5 rounded uppercase">Fase 2 • Cursos Cisco</span>
+              <span class="text-[11px] text-emerald-600 font-bold flex items-center gap-1">✓ Completada</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Ofertas Académicas & Regla RN-08</h3>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+              Catálogo de cursos Cisco (CCNA, CyberOps, Python). Apertura de paralelos con cupos mínimos (15) y máximos (20). Validación cronológica estricta.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">adminController.js</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">ofertas.js</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">Regla RN-08</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <span>Control estricto de fechas y cupos</span>
+              <span class="text-red-600 font-semibold text-[11px]">Ver detalle →</span>
+            </div>
+          </div>
+
+          <!-- Card Fase 3 -->
+          <div class="kanban-card card-medio bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer" onclick="openModal('fase3')">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="badge-done text-[11px] font-bold px-2 py-0.5 rounded uppercase">Fase 3 • Motor Transaccional</span>
+              <span class="text-[11px] text-emerald-600 font-bold flex items-center gap-1">✓ Completada</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Prematrícula & Concurrencia (FOR UPDATE)</h3>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+              Reserva con bloqueo pesimista en MySQL evitando sobreventas. Congelamiento inmutable de precios acordados y registro del depósito inicial.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">Prematricula.js:13</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">FOR UPDATE</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">Transacciones ACID</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <span>Cupo reservado & precio congelado</span>
+              <span class="text-red-600 font-semibold text-[11px]">Ver detalle →</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COLUMN 2: FIN DE CICLO (FASES 4, 5, 6) -->
+        <div class="bg-slate-100/80 rounded-2xl p-4 border border-slate-200 flex flex-col gap-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+              <h2 class="font-bold text-sm text-slate-800">2. AUDITORÍA & REPORTES (Fases 4-6)</h2>
+            </div>
+            <span class="badge-progress text-xs font-bold px-2 py-0.5 rounded-full">100% Hecho</span>
+          </div>
+
+          <!-- Card Fase 4 -->
+          <div class="kanban-card card-final bg-white rounded-xl p-4 border border-blue-200 shadow-sm hover:shadow-md transition cursor-pointer" onclick="openModal('fase4')">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="badge-progress text-[11px] font-bold px-2 py-0.5 rounded uppercase">Fase 4 • Auditoría Pagos</span>
+              <span class="text-[11px] text-blue-700 font-bold">✓ Completada</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Auditoría Bancaria & Umbral 15 Alumnos</h3>
+            <p class="text-xs text-slate-600 line-clamp-3 mb-3">
+              Panel para el Coordinador para validar comprobantes bancarios, formalizar la matrícula a estado 'matriculada' y auditar el umbral mínimo de 15 alumnos para abrir el paralelo.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="text-[10px] bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded font-mono">PUT /pagos/:id/verificar</span>
+              <span class="text-[10px] bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded font-mono">POST /confirmar</span>
+              <span class="text-[10px] bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded font-mono">Umbral 15 Alumnos</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <span>Matrícula formalizada & control financiero</span>
+              <span class="text-red-600 font-semibold text-[11px]">Ver detalle →</span>
+            </div>
+          </div>
+
+          <!-- Card Fase 5 -->
+          <div class="kanban-card card-final bg-white rounded-xl p-4 border border-blue-200 shadow-sm hover:shadow-md transition cursor-pointer" onclick="openModal('fase5')">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="badge-progress text-[11px] font-bold px-2 py-0.5 rounded uppercase">Fase 5 • Reportes FIE</span>
+              <span class="text-[11px] text-blue-700 font-bold">✓ Completada</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Nóminas Excel & Acta Oficial en PDF</h3>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+              Exportación de nóminas oficiales en CSV con UTF-8 BOM compatible con Microsoft Excel y generación del Acta Oficial de Apertura y Liquidación Financiera en PDF y DOCX.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">GET /reporte-csv</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">GET /acta-apertura</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">Acta PDF Oficial</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <span>Automatización documental FIE</span>
+              <span class="text-red-600 font-semibold text-[11px]">Ver detalle →</span>
+            </div>
+          </div>
+
+          <!-- Card Fase 6 -->
+          <div class="kanban-card card-final bg-white rounded-xl p-4 border border-blue-200 shadow-sm hover:shadow-md transition cursor-pointer" onclick="openModal('fase6')">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="badge-done text-[11px] font-bold px-2 py-0.5 rounded uppercase">Fase 6 • Estrés & Cierre</span>
+              <span class="text-[11px] text-emerald-600 font-bold">✓ Completada</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Pruebas de Estrés, Concurrencia & QA</h3>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+              Suite integral con 13 casos de prueba automatizados en PowerShell ('test_fases_1_6.ps1'), simulación de solicitudes simultáneas sin inconsistencias y memoria final en PDF.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">test_fases_1_6.ps1</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">13 Casos Superados</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">Informe Final PDF</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <span>100% de Pruebas de Estrés Pasadas</span>
+              <span class="text-red-600 font-semibold text-[11px]">Ver detalle →</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COLUMN 3: ENTREGABLES INSTITUCIONALES (PRODUCTOS FINALES) -->
+        <div class="bg-slate-100/80 rounded-2xl p-4 border border-slate-200 flex flex-col gap-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-purple-500"></span>
+              <h2 class="font-bold text-sm text-slate-800">3. ENTREGABLES OFICIALES</h2>
+            </div>
+            <span class="badge-pending text-xs font-bold px-2 py-0.5 rounded-full">Listos para Firma</span>
+          </div>
+
+          <!-- Entregable 1: Informe Consolidado PDF -->
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">PDF Oficial</span>
+              <span class="text-[11px] text-slate-500 font-mono">31 KB</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-xs mb-1">INFORME_FINAL_PRACTICAS_SIGIC_ESPOCH.pdf</h4>
+            <p class="text-xs text-slate-600 mb-2">Memoria técnica consolidada con las 6 fases, ficha institucional, tabla de 13 pruebas QA y bloque formal de 3 firmas.</p>
+            <span class="text-[11px] font-semibold text-emerald-600">✓ Generado en carpeta principal</span>
+          </div>
+
+          <!-- Entregable 2: Acta de Apertura -->
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Acta Oficial</span>
+              <span class="text-[11px] text-slate-500 font-mono">PDF & DOCX</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-xs mb-1">ACTA_OFICIAL_APERTURA_CURSO_CISCO.pdf</h4>
+            <p class="text-xs text-slate-600 mb-2">Certificación de cumplimiento del umbral de 15 alumnos, liquidación financiera ($1,360 USD) y nómina de 16 estudiantes matriculados.</p>
+            <span class="text-[11px] font-semibold text-emerald-600">✓ Listo para firma de Coordinador y Decanato</span>
+          </div>
+
+          <!-- Entregable 3: Script de Pruebas -->
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Script QA</span>
+              <span class="text-[11px] text-slate-500 font-mono">PowerShell</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-xs mb-1">test_fases_1_6.ps1</h4>
+            <p class="text-xs text-slate-600 mb-2">Suite completa de 13 pruebas automatizadas para auditoría en vivo frente al tutor.</p>
+            <span class="text-[11px] font-semibold text-emerald-600">✓ 13/13 Pruebas superadas en verde</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: GUIÓN DE ENTREGA FINAL -->
+    <!-- ========================================== -->
+    <section id="viewGuion" class="hidden space-y-4">
+      
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold text-red-600 uppercase tracking-wider bg-red-50 px-2.5 py-1 rounded border border-red-200">
+            Guión de Sustentación y Entrega del Proyecto (100%)
+          </span>
+          <h2 class="text-lg font-bold text-slate-900 mt-2 mb-1">Cómo explicar las 6 fases concluidas al tutor (Fases 1 a 6)</h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Estructura conversacional para presentar la culminación exitosa de las prácticas comunitarias, demostrando la auditoría de pagos, la emisión de actas y la concurrencia probada.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex gap-4 items-start shadow-sm">
+          <div class="w-8 h-8 rounded-full bg-red-600 text-white font-bold text-sm flex items-center justify-center shrink-0">1</div>
+          <div class="flex-1">
+            <h3 class="font-bold text-slate-900 text-sm">Presentación del 100% del Proyecto</h3>
+            <p class="text-xs text-slate-600 mt-1">
+              <em>"Ingeniero Vinicio Ramos, le presentamos la culminación del 100% de las 6 fases del módulo Cisco para SIGIC-ESPOCH. Concluimos tanto la base de datos y prematrícula inicial, como la auditoría administrativa de pagos, la formalización automática de matrículas, la exportación de nóminas a Excel y la generación oficial del Acta de Apertura."</em>
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex gap-4 items-start shadow-sm">
+          <div class="w-8 h-8 rounded-full bg-red-600 text-white font-bold text-sm flex items-center justify-center shrink-0">2</div>
+          <div class="flex-1">
+            <h3 class="font-bold text-slate-900 text-sm">Explicación de la Fase 4 (Auditoría de Pagos y Umbral de 15)</h3>
+            <p class="text-xs text-slate-600 mt-1">
+              <em>"En la Fase 4 dejamos programada la auditoría bancaria: el sistema lista los comprobantes de depósito, permite al coordinador aprobarlos o rechazarlos con motivo, y valida automáticamente la regla de autofinanciamiento: si un paralelo tiene menos de 15 alumnos, el sistema bloquea preventivamente la confirmación para evitar pérdidas operativas, requiriendo prórroga o justificación excepcional."</em>
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex gap-4 items-start shadow-sm">
+          <div class="w-8 h-8 rounded-full bg-red-600 text-white font-bold text-sm flex items-center justify-center shrink-0">3</div>
+          <div class="flex-1">
+            <h3 class="font-bold text-slate-900 text-sm">Explicación de la Fase 5 (Reportes y Acta Oficial)</h3>
+            <p class="text-xs text-slate-600 mt-1">
+              <em>"En la Fase 5 automatizamos el papeleo oficial para Decanato: la nómina se descarga en CSV con formato UTF-8 BOM listo para abrir directamente en Microsoft Excel con todos los datos contables, y se emite el Acta Oficial de Apertura en PDF con el consolidado financiero y los espacios para las 3 firmas reglamentarias."</em>
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex gap-4 items-start shadow-sm">
+          <div class="w-8 h-8 rounded-full bg-red-600 text-white font-bold text-sm flex items-center justify-center shrink-0">4</div>
+          <div class="flex-1">
+            <h3 class="font-bold text-slate-900 text-sm">Ejecución de la Suite Completa (13 Pruebas Automatizadas)</h3>
+            <p class="text-xs text-slate-600 mt-1">
+              <em>"Para certificar todo el sistema, ampliamos la suite de pruebas a 13 casos de negocio en PowerShell ('test_fases_1_6.ps1'). Valida desde el login hasta la auditoría de pagos, reportes y pruebas de concurrencia simultánea sin fallos."</em>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: EVIDENCIAS QA (13/13) -->
+    <!-- ========================================== -->
+    <section id="viewPruebas" class="hidden space-y-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Suite Integral de Verificación Automatizada (test_fases_1_6.ps1)</h2>
+            <p class="text-xs text-slate-500">13 pruebas ejecutadas de extremo a extremo contra MySQL 8.0 y Express.js (Puerto 3002)</p>
+          </div>
+          <span class="badge-done text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            13 / 13 Casos Superados (100% Exitoso)
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold">CP-01 a CP-03</span>
+            <span class="badge-done text-[11px] font-bold px-2 py-0.5 rounded">FASE 1 (OK)</span>
+          </div>
+          <h4 class="font-bold text-slate-800 text-xs mb-1">Seguridad JWT, Bcrypt y Evaluación de Tarifas</h4>
+          <p class="text-xs text-slate-600">Autentica admin y asigna $80 a correos @espoch.edu.ec y $120 a externos.</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold">CP-04 y CP-05</span>
+            <span class="badge-done text-[11px] font-bold px-2 py-0.5 rounded">FASE 2 (OK)</span>
+          </div>
+          <h4 class="font-bold text-slate-800 text-xs mb-1">Gestión de Ofertas y Regla de Negocio RN-08</h4>
+          <p class="text-xs text-slate-600">Rechaza costos invertidos o fechas erróneas y crea paralelo oficial de 20 cupos.</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold">CP-06 y CP-07</span>
+            <span class="badge-done text-[11px] font-bold px-2 py-0.5 rounded">FASE 3 (OK)</span>
+          </div>
+          <h4 class="font-bold text-slate-800 text-xs mb-1">Motor de Prematrícula y Bloqueo FOR UPDATE</h4>
+          <p class="text-xs text-slate-600">Reserva con abono, congelamiento de tarifa y prevención estricta de duplicados.</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold">CP-08 a CP-11</span>
+            <span class="badge-done text-[11px] font-bold px-2 py-0.5 rounded">FASE 4 (OK)</span>
+          </div>
+          <h4 class="font-bold text-slate-800 text-xs mb-1">Auditoría Bancaria, Saldo y Umbral 15 Alumnos</h4>
+          <p class="text-xs text-slate-600">Verifica comprobante, formaliza a 'matriculada' y bloquea apertura si no alcanza 15 alumnos.</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold">CP-12</span>
+            <span class="badge-done text-[11px] font-bold px-2 py-0.5 rounded">FASE 5 (OK)</span>
+          </div>
+          <h4 class="font-bold text-slate-800 text-xs mb-1">Exportación de Nómina en CSV y Acta Oficial</h4>
+          <p class="text-xs text-slate-600">Genera nómina estructurada con codificación UTF-8 BOM para Excel y emite Acta en PDF.</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold">CP-13</span>
+            <span class="badge-done text-[11px] font-bold px-2 py-0.5 rounded">FASE 6 (OK)</span>
+          </div>
+          <h4 class="font-bold text-slate-800 text-xs mb-1">Prueba de Estrés y Concurrencia Transaccional</h4>
+          <p class="text-xs text-slate-600">Simulación de reservas simultáneas atómicas en MySQL con cero race conditions.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE DETALLE DE FASE -->
+  <div id="phaseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="p-6 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+        <div>
+          <span id="modalBadge" class="text-xs font-bold px-2.5 py-1 rounded uppercase">Fase</span>
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900 mt-1">Título de la Fase</h3>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-base transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div>
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Objetivo de la Fase</h4>
+          <p id="modalDesc" class="text-xs text-slate-700 mt-1 leading-relaxed">Descripción</p>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Archivos Implementados / Involucrados</h4>
+          <ul id="modalFiles" class="space-y-1 text-xs font-mono text-slate-700"></ul>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Reglas de Negocio & Lógica Técnica</h4>
+          <ul id="modalRules" class="space-y-1.5 text-xs text-slate-600 list-disc list-inside"></ul>
+        </div>
+
+        <div id="modalEvidenceBox" class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200">
+          <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-1">Estado de Verificación</h4>
+          <p id="modalEvidence" class="text-xs text-emerald-700">Evidencia</p>
+        </div>
+      </div>
+
+      <div class="p-4 bg-slate-50 border-t border-slate-200 text-right">
+        <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition">
+          Entendido / Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT LÓGICA INTERACTIVA -->
+  <script>
+    const phasesData = {
+      fase1: {
+        badge: "Fase 1 • Seguridad & Modelo de Datos",
+        badgeClass: "badge-security",
+        title: "Arquitectura de Base de Datos Desacoplada y Autenticación JWT",
+        desc: "Diseño y despliegue del script modular '03_prematricula.sql' conteniendo 7 entidades relacionales completas. Autenticación stateless con JSON Web Tokens (JWT) y almacenamiento seguro de contraseñas con bcryptjs (10 rondas de salt).",
+        files: [
+          "database/03_prematricula.sql (Tablas aisladas)",
+          "backend/middleware/auth.js (Verificación de Token JWT & Roles)",
+          "backend/controllers/authController.js (Registro & Login)",
+          "backend/models/Usuario.js (Cálculo automático de tarifa institucional)"
+        ],
+        rules: [
+          "Detección de dominio institucional: emails @espoch.edu.ec aplican a tarifa reducida ($80).",
+          "Cifrado unidireccional con bcryptjs impidiendo que contraseñas viajen o se guarden en texto claro.",
+          "Protección de endpoints por rol: 'requiereRol(admin)' bloquea accesos no autorizados."
+        ],
+        evidence: "Aprobado 100%. Verificado en CP-01, CP-02 y CP-03 con emisión íntegra de tokens y asignación de tarifas."
+      },
+      fase2: {
+        badge: "Fase 2 • Gestión Académica",
+        badgeClass: "badge-tech",
+        title: "Administración de Ofertas de Cursos Cisco y Regla RN-08",
+        desc: "Permite a la Coordinación de Cisco abrir cursos por periodos lectivos y habilitar paralelos con horarios, instructores y capacidad de cupos. Control riguroso de reglas de negocio temporales.",
+        files: [
+          "backend/controllers/adminController.js (CRUD de Ofertas y Paralelos)",
+          "backend/models/Oferta.js (Consultas SQL y validación temporal)",
+          "backend/routes/admin.js (Endpoints protegidos para coordinación)",
+          "backend/routes/ofertas.js (Catálogo público para estudiantes)"
+        ],
+        rules: [
+          "Regla RN-08: Validación temporal cronológica (fecha de fin posterior a fecha de inicio).",
+          "Regla de Cupos: El cupo máximo (ej. 20 o 25 alumnos) no puede ser inferior al cupo mínimo autofinanciable (15 alumnos).",
+          "Estados de oferta: 'ABIERTA', 'CONFIRMADA' y 'CERRADA' según el avance del periodo de inscripciones."
+        ],
+        evidence: "Aprobado 100%. Verificado en CP-04 y CP-05 (rechazó ofertas invertidas y creó con éxito paralelos válidos)."
+      },
+      fase3: {
+        badge: "Fase 3 • Motor Transaccional",
+        badgeClass: "badge-done",
+        title: "Motor de Prematrícula Estudiantil con Control Concurrente de Cupos",
+        desc: "Lógica transaccional crítica para la reserva de cupos por parte de los alumnos. Implementa bloqueo pesimista en MySQL (FOR UPDATE) para prevenir condiciones de carrera (race conditions).",
+        files: [
+          "backend/controllers/prematriculaController.js (Lógica transaccional)",
+          "backend/models/Prematricula.js:13 (SELECT ... FOR UPDATE)",
+          "backend/models/Pago.js (Registro de comprobante de depósito bancario)",
+          "backend/routes/prematricula.js (Endpoints de reserva y consulta)"
+        ],
+        rules: [
+          "Bloqueo pesimista: 'SELECT ... FOR UPDATE' congela la fila del paralelo mientras se evalúa si quedan cupos.",
+          "Inmutabilidad del arancel: El precio se almacena congelado en la prematrícula para proteger al estudiante de futuros cambios tarifarios.",
+          "Prevención de doble reserva: Un estudiante no puede tener múltiples reservas activas para el mismo curso."
+        ],
+        evidence: "Aprobado 100%. Verificado en CP-06 y CP-07 con decremento atómico de cupos en tiempo real."
+      },
+      fase4: {
+        badge: "Fase 4 • Auditoría de Pagos",
+        badgeClass: "badge-progress",
+        title: "Auditoría Administrativa de Pagos, Saldos y Umbral de 15 Alumnos",
+        desc: "Módulo administrativo que permite al coordinador inspeccionar los comprobantes bancarios, verificar depósitos, formalizar a estado 'matriculada' y confirmar paralelos evaluando el umbral de 15 alumnos.",
+        files: [
+          "backend/controllers/adminController.js (Endpoints de verificación y confirmación)",
+          "backend/models/Pago.js (findPendientes, updateEstado)",
+          "backend/models/Prematricula.js (findAllForAdmin, registrarSaldo)",
+          "backend/models/Oferta.js (confirmarParalelo, prorrogar)"
+        ],
+        rules: [
+          "Verificación bancaria: Actualiza el estado a 'verificado' o 'rechazado' con observación institucional.",
+          "Formalización automática: Si los abonos verificados completan el 100% del costo total, el estado pasa a 'matriculada'.",
+          "Umbral de 15 alumnos: Bloqueo de confirmación si no se alcanza el cupo mínimo autofinanciable para evitar pérdidas operativas."
+        ],
+        evidence: "Aprobado 100%. Verificado en CP-08, CP-09, CP-10 y CP-11 con auditoría completa de pagos y umbrales."
+      },
+      fase5: {
+        badge: "Fase 5 • Reportes FIE",
+        badgeClass: "badge-progress",
+        title: "Módulo de Reportes Oficiales, Nóminas Excel y Actas en PDF",
+        desc: "Automatización documental para la Facultad de Informática y Electrónica. Genera nóminas en CSV estructurado con codificación UTF-8 BOM compatible con Microsoft Excel y emite el Acta Oficial de Apertura en PDF y DOCX.",
+        files: [
+          "backend/controllers/adminController.js (exportarNominaCsv, getActaApertura)",
+          "backend/routes/admin.js (Rutas /reporte-csv y /acta-apertura)",
+          "ACTA_OFICIAL_APERTURA_CURSO_CISCO.pdf (Documento oficial con firmas)",
+          "ACTA_OFICIAL_APERTURA_CURSO_CISCO.docx (Editable institucional)"
+        ],
+        rules: [
+          "Codificación UTF-8 BOM garantizando apertura perfecta de caracteres y tildes en Microsoft Excel.",
+          "Acta de Apertura reglamentaria con detalle de 16 estudiantes, liquidación financiera ($1,360 USD) y 3 firmas oficiales.",
+          "Cálculo automático de totales por tarifa institucional y general."
+        ],
+        evidence: "Aprobado 100%. Verificado en CP-12 con streaming de nómina CSV y emisión de Acta PDF oficial."
+      },
+      fase6: {
+        badge: "Fase 6 • Estrés & Cierre",
+        badgeClass: "badge-done",
+        title: "Pruebas de Estrés Concurrente, Aseguramiento de Calidad y Cierre",
+        desc: "Pruebas de estrés y concurrencia transaccional masiva, memoria técnica final de prácticas comunitarias y estructuración colaborativa en repositorio de GitHub.",
+        files: [
+          "sigic-espoch/test_fases_1_6.ps1 (Suite de 13 pruebas automatizadas)",
+          "INFORME_FINAL_PRACTICAS_SIGIC_ESPOCH.pdf (Memoria final 100%)",
+          "generate_final_docs.py (Generador de documentación consolidada)"
+        ],
+        rules: [
+          "Cero condiciones de carrera (race conditions) durante reservas simultáneas concurrentes.",
+          "Validación integral de los 13 casos de prueba en tiempo de ejecución real.",
+          "Documentación consolidada en PDF y DOCX lista para legalización y archivo de la FIE."
+        ],
+        evidence: "Aprobado 100%. Verificado en CP-13 con 13/13 pruebas exitosas y memoria final generada."
+      }
+    };
+
+    function switchView(view) {
+      document.getElementById('viewKanban').classList.toggle('hidden', view !== 'kanban');
+      document.getElementById('viewGuion').classList.toggle('hidden', view !== 'guion');
+      document.getElementById('viewPruebas').classList.toggle('hidden', view !== 'pruebas');
+
+      document.getElementById('btnTabKanban').className = view === 'kanban' 
+        ? 'px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm font-semibold transition' 
+        : 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition';
+      
+      document.getElementById('btnTabGuion').className = view === 'guion' 
+        ? 'px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm font-semibold transition' 
+        : 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition';
+
+      document.getElementById('btnTabPruebas').className = view === 'pruebas' 
+        ? 'px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm font-semibold transition' 
+        : 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition';
+    }
+
+    function filterCards(type) {
+      const cards = document.querySelectorAll('.kanban-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-red-600', 'text-white', 'active');
+        btn.classList.add('bg-slate-100', 'text-slate-600');
+      });
+      event.target.classList.remove('bg-slate-100', 'text-slate-600');
+      event.target.classList.add('bg-red-600', 'text-white', 'active');
+
+      cards.forEach(card => {
+        if (type === 'all') {
+          card.classList.remove('hidden');
+        } else if (type === 'medio') {
+          card.classList.toggle('hidden', !card.classList.contains('card-medio'));
+        } else if (type === 'final') {
+          card.classList.toggle('hidden', !card.classList.contains('card-final'));
+        }
+      });
+    }
+
+    function openModal(phaseKey) {
+      const data = phasesData[phaseKey];
+      if (!data) return;
+
+      const badge = document.getElementById('modalBadge');
+      badge.textContent = data.badge;
+      badge.className = `text-xs font-bold px-2.5 py-1 rounded uppercase ${data.badgeClass}`;
+
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalDesc').textContent = data.desc;
+
+      const filesList = document.getElementById('modalFiles');
+      filesList.innerHTML = '';
+      data.files.forEach(f => {
+        const li = document.createElement('li');
+        li.textContent = "• " + f;
+        filesList.appendChild(li);
+      });
+
+      const rulesList = document.getElementById('modalRules');
+      rulesList.innerHTML = '';
+      data.rules.forEach(r => {
+        const li = document.createElement('li');
+        li.textContent = r;
+        rulesList.appendChild(li);
+      });
+
+      document.getElementById('modalEvidence').textContent = data.evidence;
+
+      document.getElementById('phaseModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('phaseModal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
